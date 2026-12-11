@@ -1,0 +1,39 @@
+/* Cenas de tela cheia (Starting, BRB, Just Chatting, Intervalo, Encerramento, Offline) — 1920×1080 */
+.sc-head { position: absolute; left: 72px; top: 56px; right: 72px; display: flex; align-items: center; justify-content: space-between; }
+.sc-head .lz-brand .lz-mark { width: 40px; height: auto; }
+.sc-head .lz-brand-name { font-size: 24px; }
+.sc-head .right { display: flex; align-items: center; gap: 16px; }
+.sc-foot { position: absolute; left: 72px; right: 72px; bottom: 50px; display: flex; align-items: center; justify-content: space-between; font-family: var(--f-display); }
+.sc-foot .socials { display: flex; gap: 34px; }
+.sc-foot .social { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; letter-spacing: .04em; color: var(--text-2); }
+.sc-foot .social b { color: var(--text); font-weight: 700; }
+.sc-foot .schedule { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.sc-foot .schedule b { color: var(--text); letter-spacing: .06em; }
+.sc-foot .ticker { max-width: 980px; min-width: 0; justify-content: flex-end; }
+.sc-foot .tick-item { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sc-foot .tick-item .ico { width: 15px; height: 18px; flex: none; opacity: .8; }
+.sc-foot .tick-item .lbl { flex: none; }
+.sc-foot .tick-item b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-transform: none; letter-spacing: .02em; font-size: 19px; }
+.sc-foot .ticker.in .tick-item { animation: tick-in .5s var(--ease-out) both; }
+.sc-foot .ticker.out .tick-item { animation: tick-out .4s var(--ease-in) both; }
+@keyframes tick-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tick-out { to { opacity: 0; transform: translateY(-10px); } }
+.sc-rule { position: absolute; left: 72px; right: 72px; bottom: 104px; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2) 15%, var(--line-2) 85%, transparent); }
+
+.sc-title { font-family: var(--f-display); font-weight: 700; font-size: 104px; line-height: .95; letter-spacing: -.005em; text-transform: uppercase; }
+.sc-title .accent { color: var(--jade); }
+.sc-sub { font-size: 32px; font-weight: 500; color: var(--text-2); margin-top: 22px; }
+
+.sc-panel { position: absolute; --cut: 18px; }
+.sc-panel > .eyebrow { position: absolute; left: 24px; top: 18px; font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.sc-panel .chat-host { position: absolute; left: 14px; right: 14px; top: 46px; bottom: 12px; }
+.sc-slot { position: absolute; display: grid; place-items: center; background: rgba(0,0,0,.35); }
+.sc-slot span { font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: .3em; color: var(--muted); opacity: .6; }
+
+.walker { position: absolute; bottom: 118px; left: -420px; width: 360px; opacity: .16; animation: walk 46s linear infinite; }
+.walker img { width: 100%; display: block; }
+@keyframes walk { 0% { transform: translateX(0); } 100% { transform: translateX(2700px); } }
+
+.np-inline { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 600; font-size: 22px; color: var(--text-2); }
+.np-inline b { color: var(--text); font-weight: 700; }
+.np-inline .eyebrow { font-size: 13px; }

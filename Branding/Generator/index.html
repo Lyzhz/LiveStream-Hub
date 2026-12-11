@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lyzard • Gerador de artes</title>
+<!--
+  Gerador das artes de plataforma. Abra com o servidor rodando:
+    http://localhost:3333/Branding/Generator/?a=twitch-banner
+  Parâmetros: a=<arte>  handle=<usuário>  sched=<agenda>  title=<texto>  (veja a lista ASSETS abaixo)
+  Para exportar, use o script Server/scripts/render-assets (requer Playwright) ou "Capturar captura de tela de tamanho real" no DevTools.
+-->
+<link rel="stylesheet" href="/Overlays/Common/css/lyzard.css">
+<style>
+  body { background: transparent; }
+  .art { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(120% 100% at 70% 40%, #0E1F18 0%, #060C09 55%, #030605 100%); }
+  .bg .scales { position: absolute; inset: 0; background: var(--tex-scales); opacity: .6; }
+  .bg .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(52,227,155,.16), transparent 70%); }
+  .bg .grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .liz { position: absolute; opacity: .14; }
+  .liz img { width: 100%; display: block; }
+  .word { font-family: var(--f-display); font-weight: 700; letter-spacing: .3em; line-height: 1; color: var(--text); }
+  .tag { font-family: var(--f-display); font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--jade); }
+  .line { height: 2px; background: linear-gradient(90deg, var(--jade), transparent); }
+  .handle { font-family: var(--f-display); font-weight: 600; color: var(--text-2); letter-spacing: .04em; }
+  .handle b { color: var(--text); }
+  .sched { font-family: var(--f-display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .sched b { color: var(--gold); letter-spacing: .06em; }
+  .pfdot { display: inline-block; transform: rotate(45deg); border-radius: 3px; }
+  .safe { position: absolute; outline: 2px dashed rgba(255,80,80,.0); }
+  .panel { --cut: 14px; position: absolute; inset: 0; }
+  .panel .strip { position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: var(--tex-scales-jade); background-size: 26px auto; -webkit-mask: linear-gradient(90deg, #000 30%, transparent); }
+  .panel .ico { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; display: grid; place-items: center; border: 1.5px solid var(--line-2); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .panel .ico svg { width: 24px; height: 24px; stroke: var(--jade); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .panel .t { position: absolute; left: 98px; top: 50%; transform: translateY(-50%); font-family: var(--f-display); font-weight: 700; font-size: 25px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .panel .t small { display: block; font-size: 11px; letter-spacing: .28em; color: var(--muted); margin-top: 6px; font-weight: 600; }
+  .panel .mk { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); opacity: .5; }
+  .thumb-title { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; line-height: .95; color: var(--text); text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+  .thumb-title .accent { color: var(--jade); }
+</style>
+</head>
+<body>
+<div id="art" class="art"></div>
+<script src="/Overlays/Common/js/lyzard.js"></script>
+<script>
+(() => {
+  const { params, markSVG, el } = Lyzard;
+  const art = document.getElementById('art');
+  const P = { twitch: ['twitch.tv/', 'lyzardh', '#A970FF'], youtube: ['youtube.com/', '@LyzardLive', '#FF4E45'], kick: ['kick.com/', 'lyzardh', '#53FC18'] };
+  const sched = params.get('sched') || 'Seg • Qua • Sex — 20h';
+  const ICONS = {
+    about: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    social: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>',
+    rules: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    setup: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',
+    schedule: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    support: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    commands: '<path d="M4 6l5 6-5 6M12 18h8"/>',
+    donate: '<path d="M12 2.5l5 4v11l-5 4-5-4v-11z"/><path d="M12 2.5v19M7 6.5l5 3 5-3M7 17.5l5-3 5 3"/>',
+    discord: '<path d="M7 8c3-1.5 7-1.5 10 0l1.5 8c-2 1.5-4 2-4 2l-1-1.5M9.5 16.5 8.5 18s-2-.5-4-2L6 8"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>',
+  };
+  const PANELS = { 'sobre-mim': ['about', 'Sobre mim', 'quem é o lagarto'], 'about-me': ['about', 'About me', 'who is lyzard'], 'redes-sociais': ['social', 'Redes sociais', 'siga a toca'], regras: ['rules', 'Regras', 'convivência na toca'], setup: ['setup', 'Setup', 'equipamento'], agenda: ['schedule', 'Agenda', 'horários das lives'], apoie: ['support', 'Apoie', 'fortaleça a toca'], comandos: ['commands', 'Comandos', 'do chat'], discord: ['discord', 'Discord', 'comunidade'], donate: ['donate', 'Donate', 'apoie a toca'], doacoes: ['donate', 'Doações', 'apoie a toca'] };
+
+  function size(w, h) { art.style.width = w + 'px'; art.style.height = h + 'px'; document.body.style.width = w + 'px'; document.body.style.height = h + 'px'; }
+  function bg({ scale = 64, glow = [0.65, 0.45, 900], liz = null, fadeLeft = false } = {}) {
+    const b = el('div', 'bg'); const s = el('div', 'scales'); s.style.backgroundSize = scale + 'px auto';
+    s.style.webkitMask = fadeLeft ? 'linear-gradient(90deg, transparent 10%, #000 70%)' : 'radial-gradient(75% 75% at 50% 50%, transparent 25%, #000 90%)';
+    b.appendChild(s);
+    const g = el('div', 'glow'); g.style.width = g.style.height = glow[2] + 'px'; g.style.left = `calc(${glow[0] * 100}% - ${glow[2] / 2}px)`; g.style.top = `calc(${glow[1] * 100}% - ${glow[2] / 2}px)`; b.appendChild(g);
+    b.appendChild(el('div', 'grain')); art.appendChild(b);
+    if (liz) { const l = el('div', 'liz'); Object.assign(l.style, liz.style); l.innerHTML = '<img src="/Branding/Illustrations/lizard-topdown.svg">'; art.appendChild(l); }
+  }
+  function lockup(x, y, s, { align = 'left', sub = null, platform = null } = {}) {
+    const w = el('div'); Object.assign(w.style, { position: 'absolute', left: x + 'px', top: y + 'px', display: 'flex', alignItems: 'center', gap: 28 * s + 'px', transform: align === 'center' ? 'translateX(-50%)' : '' });
+    w.innerHTML = markSVG({ size: 110 * s, blink: false });
+    const t = el('div'); const word = el('div', 'word', 'LYZARD'); word.style.fontSize = 92 * s + 'px'; t.appendChild(word);
+    if (sub) { const tg = el('div', 'tag', sub); tg.style.fontSize = 19 * s + 'px'; tg.style.marginTop = 16 * s + 'px'; t.appendChild(tg); }
+    if (platform) { const [pre, handle, color] = P[platform]; const h = el('div', 'handle'); h.style.fontSize = 26 * s + 'px'; h.style.marginTop = 18 * s + 'px'; const d = el('span', 'pfdot'); Object.assign(d.style, { width: 11 * s + 'px', height: 11 * s + 'px', background: color, marginRight: 12 * s + 'px', verticalAlign: 'middle' }); h.appendChild(d); h.appendChild(document.createTextNode(pre)); h.appendChild(el('b', null, params.get('handle') || handle)); t.appendChild(h); }
+    w.appendChild(t); art.appendChild(w); return w;
+  }
+  function schedLine(x, y, s, center) { const d = el('div', 'sched'); Object.assign(d.style, { position: 'absolute', left: x + 'px', top: y + 'px', fontSize: 20 * s + 'px', transform: center ? 'translateX(-50%)' : '' }); d.append('Lives  '); d.appendChild(el('b', null, sched)); art.appendChild(d); }
+
+  const ASSETS = {
+    // Twitch: 1200×480 (o avatar cobre parte do canto inferior esquerdo no perfil)
+    'twitch-banner': () => { size(1200, 480); bg({ scale: 54, glow: [0.66, 0.5, 700], fadeLeft: true, liz: { style: { width: '520px', left: '-60px', top: '250px', transform: 'rotate(-12deg)' } } }); lockup(470, 150, 0.95, { sub: 'Aventura • Conversa • Escamas', platform: 'twitch' }); schedLine(470, 400, 0.9); },
+    'twitch-offline': () => offline('twitch'), 'kick-offline': () => offline('kick'), 'youtube-offline': () => offline('youtube'),
+    // YouTube: 2560×1440, tudo que importa dentro da área segura central 1546×423
+    'youtube-banner': () => { size(2560, 1440); bg({ scale: 80, glow: [0.5, 0.5, 1500], liz: { style: { width: '760px', left: '1650px', top: '820px', transform: 'rotate(-18deg)' } } }); lockup(1280, 560, 1.1, { align: 'center', sub: 'Aventura • Conversa • Escamas', platform: 'youtube' }); schedLine(1280, 830, 1.05, true); },
+    // Kick: mínimo 1280×700 — 1920×1080 com conteúdo na faixa central
+    'kick-banner': () => { size(1920, 1080); bg({ scale: 70, glow: [0.5, 0.5, 1300], liz: { style: { width: '640px', left: '1180px', top: '650px', transform: 'rotate(-14deg)' } } }); lockup(960, 400, 1.15, { align: 'center', sub: 'Aventura • Conversa • Escamas', platform: 'kick' }); schedLine(960, 680, 1.05, true); },
+    'avatar': () => { size(800, 800); bg({ scale: 60, glow: [0.5, 0.5, 760] }); const m = el('div'); Object.assign(m.style, { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-48%)' }); m.innerHTML = markSVG({ size: 400, blink: false }); art.appendChild(m); },
+    'watermark': () => { size(150, 150); const m = el('div'); Object.assign(m.style, { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', opacity: '.92' }); m.innerHTML = markSVG({ size: 110, blink: false }); art.appendChild(m); },
+    'thumbnail': () => {
+      size(1280, 720); bg({ scale: 48, glow: [0.25, 0.6, 900], fadeLeft: false });
+      const slot = el('div'); Object.assign(slot.style, { position: 'absolute', right: '0', top: '0', width: '560px', height: '720px', background: 'linear-gradient(90deg, rgba(3,6,5,0), rgba(255,255,255,.04))', borderLeft: '1px dashed rgba(52,227,155,.35)', display: 'grid', placeItems: 'center' }); slot.appendChild(el('div', 'tag', 'ARTE / ROSTO AQUI')); art.appendChild(slot);
+      const tt = el('div', 'thumb-title'); Object.assign(tt.style, { position: 'absolute', left: '64px', top: '170px', width: '640px', fontSize: '96px' });
+      const words = (params.get('title') || 'Título do vídeo aqui').split(' '); words.forEach((w, i) => { const sp = el('span', i === words.length - 1 ? 'accent' : '', w + ' '); tt.appendChild(sp); }); art.appendChild(tt);
+      const bar = el('div', 'line'); Object.assign(bar.style, { position: 'absolute', left: '64px', top: '130px', width: '220px' }); art.appendChild(bar);
+      const b = el('div'); Object.assign(b.style, { position: 'absolute', left: '64px', bottom: '56px', display: 'flex', alignItems: 'center', gap: '14px' }); b.innerHTML = markSVG({ size: 44, blink: false }); const w = el('div', 'word', 'LYZARD'); w.style.fontSize = '30px'; b.appendChild(w); art.appendChild(b);
+    },
+  };
+  function offline(platform) {
+    size(1920, 1080); bg({ scale: 66, glow: [0.5, 0.46, 1100], liz: { style: { width: '420px', left: '1380px', top: '780px', transform: 'rotate(-10deg)' } } });
+    const c = el('div'); Object.assign(c.style, { position: 'absolute', left: 0, right: 0, top: '250px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' });
+    c.insertAdjacentHTML('beforeend', markSVG({ size: 120, blink: false }));
+    const e = el('div', 'tag', 'Fora do ar'); e.style.cssText = 'font-size:18px;margin-top:34px'; c.appendChild(e);
+    const t = el('div', 'thumb-title', 'Toca fechada'); t.style.cssText = 'font-size:120px;margin-top:20px'; c.appendChild(t);
+    const s = el('div', 'sched'); s.style.cssText = 'font-size:26px;margin-top:40px'; s.append('Próximas lives  '); s.appendChild(el('b', null, sched)); c.appendChild(s);
+    const [pre, handle, color] = P[platform]; const h = el('div', 'handle'); h.style.cssText = 'font-size:26px;margin-top:22px'; h.append('Ative as notificações em ' + pre); h.appendChild(el('b', null, params.get('handle') || handle));
+    c.appendChild(h); art.appendChild(c);
+  }
+  function panel(key) {
+    const [icon, title, sub] = PANELS[key];
+    size(320 * 2, 100 * 2); art.style.transform = 'scale(2)'; art.style.transformOrigin = '0 0'; art.style.width = '320px'; art.style.height = '100px';
+    const p = el('div', 'panel plate'); p.appendChild(el('div', 'strip'));
+    const ic = el('div', 'ico'); ic.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[icon]}</svg>`; p.appendChild(ic);
+    const t = el('div', 't', title); t.appendChild(el('small', null, sub)); p.appendChild(t);
+    art.appendChild(p);
+    // Ajuste automático: título longo nunca passa da borda (margem direita de 18 px)
+    let fs = 25; while (t.scrollWidth > 320 - 98 - 18 && fs > 15) { fs -= 1; t.style.fontSize = fs + 'px'; t.style.letterSpacing = fs < 21 ? '.08em' : '.12em'; }
+  }
+  const a = params.get('a') || 'twitch-banner';
+  if (a.startsWith('panel-')) panel(a.slice(6)); else (ASSETS[a] || ASSETS['twitch-banner'])();
+  document.fonts.ready.then(() => document.body.dataset.ready = '1');
+  window.LYZARD_PANELS = Object.keys(PANELS);
+})();
+</script>
+</body>
+</html>

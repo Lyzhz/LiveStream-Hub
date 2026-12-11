@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><title>Lyzard • Alertas</title></head>
+<body>
+<!-- Browser Source recomendada: 1280×360 (ou 960×270). Parâmetros: ?align=left|center|right  &mute=1 (sem som) -->
+<div id="stage"><div id="alerts"></div></div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script>
+<script>
+  const { params, stage, connect } = Lyzard;
+  stage(document.getElementById('stage'), 960, 270);
+  const root = document.getElementById('alerts');
+  root.dataset.align = params.get('align') || 'center';
+  const alerts = LyzardComponents.Alerts(root, { playSound: params.get('mute') !== '1' });
+  connect({ settings: (s) => alerts.setSettings(s), alert: (a) => alerts.push(a) });
+</script>
+</body></html>

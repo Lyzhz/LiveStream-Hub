@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><link rel="stylesheet" href="/Overlays/Common/css/scene.css"><title>Lyzard • Be Right Back</title><style>
+.left { position: absolute; left: 120px; top: 300px; width: 1050px; }
+.left .eyebrow { font-size: 16px; display: flex; gap: 12px; align-items: center; }
+.left .eyebrow .dot { width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); animation: live 1.6s infinite; }
+.left .sc-title { font-size: 150px; margin-top: 26px; }
+.left .timer { margin-top: 54px; display: inline-flex; gap: 16px; align-items: baseline; --cut: 12px; padding: 16px 28px; }
+.left .timer .lbl { font-family: var(--f-display); font-weight: 600; letter-spacing: .26em; font-size: 13px; color: var(--muted); text-transform: uppercase; }
+.left .timer .num { font-family: var(--f-display); font-weight: 700; font-size: 40px; font-variant-numeric: tabular-nums; }
+.bigmark { position: absolute; left: 980px; top: 210px; opacity: .08; }
+.bigmark .lz-mark { width: 520px; height: auto; }
+.sc-panel.chat { left: 1312px; top: 150px; width: 536px; height: 780px; }
+</style></head><body>
+<div id="stage">
+  <div class="bigmark" id="bigmark"></div>
+  <div class="left">
+    <div class="eyebrow"><span class="dot"></span>Pausa rápida</div>
+    <div class="sc-title" id="title">Volto já</div>
+    <div class="sc-sub" id="sub"></div>
+    <div class="timer plate"><span class="lbl">Pausa há</span><span class="num" id="since">00:00</span></div>
+  </div>
+  <div class="sc-panel chat plate"><div class="eyebrow">Chat da live</div><div class="chat-host" id="chat"></div></div>
+</div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script><script src="/Overlays/Common/js/scene.js"></script>
+<script>
+  const { Scene, pad } = LyzardScene;
+  document.getElementById('bigmark').innerHTML = Lyzard.markSVG({ size: 520, blink: false });
+  const t0 = Date.now();
+  setInterval(() => { const s = (Date.now() - t0) / 1000; document.getElementById('since').textContent = pad(s / 60) + ':' + pad(s % 60); }, 500);
+  const sc = Scene({ sub: 'Pausa rápida' });
+  sc.mountChat(document.getElementById('chat'));
+  sc.on('settings', (s) => { document.getElementById('title').textContent = s.scenes.brb.title; document.getElementById('sub').textContent = s.scenes.brb.subtitle; }).start();
+</script></body></html>

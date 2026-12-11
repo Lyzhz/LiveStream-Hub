@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><title>Lyzard • Moldura da webcam</title>
+<style>
+  /* Desenhada em % da própria área: acompanha qualquer tamanho/posição da câmera.
+     Uso: cena "[Lyzard] Webcam" = câmera + esta fonte, ambas em tela cheia; a cena é reutilizada nas demais. */
+  .frame { position: absolute; inset: 0; --b: 1.15vw; --cut: 3.2vw; }
+  .ring { position: absolute; inset: 0; --ci: calc(var(--cut) + var(--b) * .4);
+    clip-path: polygon(0 var(--cut), var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut),
+      var(--b) var(--ci), var(--b) calc(100% - var(--b)), calc(100% - var(--ci)) calc(100% - var(--b)), calc(100% - var(--b)) calc(100% - var(--ci)), calc(100% - var(--b)) var(--b), var(--ci) var(--b), var(--b) var(--ci));
+    background: var(--tex-scales-jade); background-size: 3.4vw auto; }
+  .ring::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(var(--obs-rgb), .0), rgba(var(--obs-rgb), .55) 55%, rgba(var(--obs-rgb), .15)); }
+  .edge { position: absolute; inset: var(--b); pointer-events: none;
+    clip-path: polygon(calc(var(--cut) - var(--b)*.6) 0, 100% 0, 100% calc(100% - var(--cut) + var(--b)*.6), calc(100% - var(--cut) + var(--b)*.6) 100%, 0 100%, 0 calc(var(--cut) - var(--b)*.6));
+    box-shadow: inset 0 0 0 .22vw var(--jade), inset 0 0 2.4vw rgba(0,0,0,.55); }
+  .tab { position: absolute; left: 4.2vw; bottom: 0; transform: translateY(0); display: flex; align-items: center; gap: .9vw;
+    height: 6.2vw; padding: 0 2.2vw 0 1.4vw; background: linear-gradient(180deg, var(--obs-2), var(--obs-0));
+    clip-path: polygon(1.4vw 0, 100% 0, calc(100% - 1.4vw) 100%, 0 100%); }
+  .tab::before { content: ''; position: absolute; left: 1.4vw; right: 1.4vw; top: 0; height: .22vw; background: var(--jade); }
+  .tab .lz-mark { width: 3.3vw; height: auto; }
+  .tab .name { font-family: var(--f-display); font-weight: 700; font-size: 3vw; letter-spacing: .32em; color: var(--text); }
+  .tab .pfs { display: flex; gap: .7vw; margin-left: .4vw; } .tab .pf { width: .95vw; height: .95vw; border-radius: .2vw; }
+  .frame[data-tab="right"] .tab { left: auto; right: 4.2vw; }
+
+  /* ---- Tema dia / noite (auto pelo relógio do PC ou fixo pelo painel) ---- */
+  .frame { --accent: var(--jade); }
+  .ring, .edge, .tab::before, .tod { transition: all 2.4s ease; }
+  .ring::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(40,70,140,.0), rgba(30,55,120,.0)); transition: background 2.4s ease; z-index: 1; }
+  .ring::after { z-index: 2; }
+  .edge { box-shadow: inset 0 0 0 .22vw var(--accent), inset 0 0 2.4vw rgba(0,0,0,.55); }
+  .tab::before { background: var(--accent); }
+  .tod { width: 2.1vw; height: 2.1vw; margin-left: .3vw; color: var(--accent); opacity: .95; flex: none; }
+  .tod svg { width: 100%; height: 100%; display: block; }
+  .frame[data-theme="day"] { --accent: var(--jade); }
+  .frame[data-theme="day"] .ring { filter: saturate(1.08) brightness(1.06); }
+  .frame[data-theme="night"] { --accent: var(--sky); }
+  .frame[data-theme="night"] .ring { filter: saturate(.75) brightness(.78) hue-rotate(28deg); }
+  .frame[data-theme="night"] .ring::before { background: linear-gradient(160deg, rgba(40,70,160,.42), rgba(18,30,80,.55)); }
+  .frame[data-theme="night"] .edge { box-shadow: inset 0 0 0 .22vw var(--accent), inset 0 0 1.4vw rgba(var(--sky-rgb), .28), inset 0 0 2.6vw rgba(0,0,0,.6); animation: night-glow 6s ease-in-out infinite; }
+  @keyframes night-glow { 50% { box-shadow: inset 0 0 0 .22vw var(--accent), inset 0 0 2.2vw rgba(var(--sky-rgb), .42), inset 0 0 2.6vw rgba(0,0,0,.6); } }
+  .stars { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2.4s ease; z-index: 3; }
+  .stars i { position: absolute; width: .32vw; height: .32vw; background: #DFF6FF; border-radius: 50%; box-shadow: 0 0 .5vw rgba(200,240,255,.9); animation: twinkle 3.2s ease-in-out infinite; }
+  .frame[data-theme="night"] .stars { opacity: 1; }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+  .frame[data-tab="none"] .tab { display: none; }
+</style></head>
+<body>
+<!-- Parâmetros: ?tab=left|right|none  ·  ?theme=day|night (força o tema, útil para prévia) -->
+<div class="frame" id="frame" data-theme="day"><div class="ring"></div><div class="edge"></div><div class="stars" id="stars"></div>
+  <div class="tab" id="tab"><span id="mark"></span><span class="name" data-brand-name>LYZARD</span><span class="tod" id="tod"></span><span class="pfs" id="pfs"></span></div></div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script>
+<script>
+  const { params, markSVG, el, connect } = Lyzard;
+  document.getElementById('frame').dataset.tab = params.get('tab') || 'left';
+  document.getElementById('mark').innerHTML = markSVG({ size: 40 });
+  const pfs = document.getElementById('pfs');
+  const frame = document.getElementById('frame');
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" fill="currentColor"/></svg>';
+  // estrelas só sobre a borda (posições fixas, em % da área)
+  const STARS = [[2, 18], [1.2, 46], [2.4, 77], [97.8, 12], [98.6, 39], [97.6, 70], [14, 1.6], [37, 1.1], [63, 1.8], [88, 1.2], [26, 98.3], [55, 98.8], [80, 98.2]];
+  STARS.forEach(([x, y], i) => { const s = el('i'); s.style.left = x + '%'; s.style.top = y + '%'; s.style.animationDelay = (i * .37 % 3) + 's'; document.getElementById('stars').appendChild(s); });
+  let cfg = { theme: 'auto', nightStartHour: 18, nightEndHour: 6 };
+  function applyTheme() {
+    const forced = params.get('theme');
+    let theme = forced === 'day' || forced === 'night' ? forced : cfg.theme;
+    if (theme !== 'day' && theme !== 'night') {
+      const h = new Date().getHours(); const a = cfg.nightStartHour, b = cfg.nightEndHour;
+      const night = a === b ? false : a > b ? (h >= a || h < b) : (h >= a && h < b);
+      theme = night ? 'night' : 'day';
+    }
+    if (frame.dataset.theme !== theme) frame.dataset.theme = theme;
+    document.getElementById('tod').innerHTML = theme === 'night' ? MOON : SUN;
+  }
+  applyTheme(); setInterval(applyTheme, 30 * 1000);
+  connect({ hello: () => {}, nowPlaying: () => {}, settings: (s) => {
+    cfg = { ...cfg, ...(s.webcam || {}) }; applyTheme();
+    pfs.textContent = '';
+    if (!s.gameplay.showPlatforms) return;
+    ['twitch', 'youtube', 'kick'].filter((p) => s.channel[p]).forEach((p) => pfs.appendChild(el('span', 'pf ' + p)));
+  } });
+</script>
+</body></html>

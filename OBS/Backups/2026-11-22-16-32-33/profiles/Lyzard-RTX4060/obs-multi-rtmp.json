@@ -1,0 +1,107 @@
+{
+  "audio_configs": [],
+  "targets": [
+    {
+      "audio-config": "<OBS_STREAMING_ENCODER>",
+      "id": "1282904663",
+      "name": "Youtube",
+      "output-param": {
+        "bind_ip": "default",
+        "drop_threshold_ms": 100,
+        "ip_family": "IPv4+IPv6",
+        "low_latency_mode_enabled": false,
+        "max_shutdown_time_sec": 30,
+        "new_socket_loop_enabled": false,
+        "pframe_drop_threshold_ms": 900
+      },
+      "protocol": "RTMP",
+      "service-param": {
+        "key": "ddq1-732r-b2xh-5fc5-63z3",
+        "password": "",
+        "server": "rtmp://a.rtmp.youtube.com/live2",
+        "use_auth": false,
+        "username": ""
+      },
+      "sync-start": true,
+      "sync-stop": true,
+      "video-config": "1611948302"
+    },
+    {
+      "audio-config": "<OBS_STREAMING_ENCODER>",
+      "id": "790126327",
+      "name": "Kick",
+      "output-param": {
+        "bind_ip": "default",
+        "drop_threshold_ms": 700,
+        "low_latency_mode_enabled": false,
+        "max_shutdown_time_sec": 30,
+        "new_socket_loop_enabled": false,
+        "pframe_drop_threshold_ms": 900
+      },
+      "protocol": "RTMP",
+      "service-param": {
+        "key": "sk_us-west-2_xz1RwXiCQ81l_akVPY8sK6hHWvnDKYmcXgAHBWJzKEd",
+        "server": "rtmps://fa723fc1b171.global-contribute.live-video.net:443/app/",
+        "use_auth": false
+      },
+      "sync-start": true,
+      "sync-stop": true,
+      "video-config": "2209540361"
+    }
+  ],
+  "video_configs": [
+    {
+      "encoder": "obs_nvenc_av1_tex",
+      "fps-denumerator": 1,
+      "id": "1611948302",
+      "param": {
+        "adaptive_quantization": true,
+        "bf": 2,
+        "bframe_ref_mode": 0,
+        "bitrate": 20000,
+        "cqp": 20,
+        "device": -1,
+        "disable_scenecut": false,
+        "force_cuda_tex": false,
+        "keyint_sec": 2,
+        "lookahead": false,
+        "max_bitrate": 20000,
+        "multipass": "qres",
+        "opts": "",
+        "preset": "p6",
+        "profile": "main",
+        "rate_control": "CBR",
+        "repeat_headers": false,
+        "target_quality": 20,
+        "tune": "hq"
+      },
+      "resolution": "2560x1440"
+    },
+    {
+      "encoder": "obs_nvenc_h264_tex",
+      "fps-denumerator": 1,
+      "id": "2209540361",
+      "param": {
+        "adaptive_quantization": true,
+        "bf": 2,
+        "bitrate": 8000,
+        "cqp": 20,
+        "device": -1,
+        "disable_scenecut": false,
+        "force_cuda_tex": false,
+        "keyint_sec": 2,
+        "lookahead": false,
+        "max_bitrate": 8000,
+        "multipass": "qres",
+        "opts": "",
+        "preset": "p6",
+        "profile": "high",
+        "rate_control": "CBR",
+        "repeat_headers": false,
+        "target_quality": 20,
+        "tune": "hq"
+      },
+      "resolution": "1920x1080"
+    }
+  ]
+}

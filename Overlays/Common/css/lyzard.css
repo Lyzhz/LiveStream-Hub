@@ -1,0 +1,178 @@
+/* =====================================================================
+   LYZARD — sistema visual dos overlays
+   Desenho em unidades de 1920×1080; o palco escala para qualquer
+   resolução da Browser Source (2560×1440 recomendado, 1920×1080 ok).
+   ===================================================================== */
+
+/* ---------- Fontes locais (SIL OFL) — não dependem de internet ---------- */
+@font-face { font-family: 'Chakra Petch'; font-weight: 500; font-display: block; src: url('../fonts/chakra-petch-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 600; font-display: block; src: url('../fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: block; src: url('../fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 500; font-display: block; src: url('../fonts/chakra-petch-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 600; font-display: block; src: url('../fonts/chakra-petch-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: block; src: url('../fonts/chakra-petch-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow SC'; font-weight: 500; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Barlow SC'; font-weight: 600; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Barlow SC'; font-weight: 700; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Barlow SC'; font-weight: 500; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow SC'; font-weight: 600; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow SC'; font-weight: 700; font-display: block; src: url('../fonts/barlow-semi-condensed-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Fontes extras dos temas (OFL) */
+@font-face { font-family: 'Orbitron'; font-weight: 500; font-display: block; src: url('../fonts/orbitron-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Orbitron'; font-weight: 600; font-display: block; src: url('../fonts/orbitron-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Orbitron'; font-weight: 700; font-display: block; src: url('../fonts/orbitron-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Rajdhani'; font-weight: 500; font-display: block; src: url('../fonts/rajdhani-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Rajdhani'; font-weight: 500; font-display: block; src: url('../fonts/rajdhani-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rajdhani'; font-weight: 600; font-display: block; src: url('../fonts/rajdhani-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Rajdhani'; font-weight: 600; font-display: block; src: url('../fonts/rajdhani-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rajdhani'; font-weight: 700; font-display: block; src: url('../fonts/rajdhani-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Rajdhani'; font-weight: 700; font-display: block; src: url('../fonts/rajdhani-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: block; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: block; src: url('../fonts/inter-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: block; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: block; src: url('../fonts/inter-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: block; src: url('../fonts/inter-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: block; src: url('../fonts/inter-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 500; font-display: block; src: url('../fonts/pixelify-sans-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 500; font-display: block; src: url('../fonts/pixelify-sans-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 600; font-display: block; src: url('../fonts/pixelify-sans-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 600; font-display: block; src: url('../fonts/pixelify-sans-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 700; font-display: block; src: url('../fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 700; font-display: block; src: url('../fonts/pixelify-sans-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fredoka'; font-weight: 500; font-display: block; src: url('../fonts/fredoka-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Fredoka'; font-weight: 500; font-display: block; src: url('../fonts/fredoka-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: block; src: url('../fonts/fredoka-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: block; src: url('../fonts/fredoka-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fredoka'; font-weight: 700; font-display: block; src: url('../fonts/fredoka-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Fredoka'; font-weight: 700; font-display: block; src: url('../fonts/fredoka-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Superfícies (obsidiana esverdeada) */
+  --obs-0: #050907;
+  --obs-1: #08110D;
+  --obs-2: #0D1A15;
+  --obs-3: #13261E;
+  --line: #1F3D30;
+  --line-2: #2C5A45;
+
+  /* Marca */
+  --jade: #34E39B;
+  --jade-2: #1FBF7C;
+  --jade-d: #12A86A;
+  --moss: #0E5A3D;
+  --gold: #F2C14E;
+  --gold-d: #B88A22;
+  --sky: #6FD3E4;        /* raid / destaques frios */
+  --gold-l: #FFE7A3;
+  --on-accent: #1A1204;  /* texto sobre a cor de destaque */
+  --on-primary: #04130B; /* texto sobre a cor principal */
+  /* Triplas RGB para transparências: rgba(var(--jade-rgb), .3) — o tema (lyzard.js) atualiza todas */
+  --jade-rgb: 52, 227, 155; --gold-rgb: 242, 193, 78; --sky-rgb: 111, 211, 228; --obs-rgb: 5, 9, 7; --obs2-rgb: 14, 28, 22; --text-rgb: 238, 247, 242;
+
+  /* Texto */
+  --text: #EEF7F2;
+  --text-2: #B9CFC4;
+  --muted: #7F9A8D;
+
+  /* Plataformas (só em detalhes pequenos) */
+  --p-twitch: #A970FF;
+  --p-youtube: #FF4E45;
+  --p-kick: #53FC18;
+  --p-livepix: #2DD4BF;
+
+  --f-display: 'Chakra Petch', 'Barlow SC', system-ui, sans-serif;
+  --f-body: 'Barlow SC', 'Chakra Petch', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(.16, .84, .24, 1);
+  --ease-in: cubic-bezier(.6, 0, .84, .3);
+
+  --tex-scales: url('/Branding/Textures/scales-dark.svg');
+  --tex-scales-jade: url('/Branding/Textures/scales-jade.svg');
+  --tex-scales-fine: url('/Branding/Textures/scales-fine.svg');
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  overflow: hidden; background: transparent;
+  color: var(--text); font-family: var(--f-body); font-weight: 500;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  user-select: none;
+}
+::-webkit-scrollbar { display: none; }
+body.lz-solid { background: var(--obs-0); }
+
+/* ---------- Palco escalável ---------- */
+.lz-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+
+/* ---------- Tipografia ---------- */
+.eyebrow {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .22em; font-size: 13px; color: var(--jade);
+}
+.display { font-family: var(--f-display); font-weight: 700; letter-spacing: .02em; line-height: 1; }
+
+/* ---------- Placa (componente base) ---------- */
+.plate {
+  --cut: 14px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(var(--obs2-rgb), .94), rgba(var(--obs-rgb), .96));
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.plate::before { /* contorno de 1px que respeita o chanfro */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(var(--jade-rgb), .55), rgba(var(--jade-rgb), .08) 45%, rgba(var(--jade-rgb), .25));
+  clip-path: inherit;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+}
+.plate .scale-strip {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+  background: var(--tex-scales-jade); background-size: 22px auto;
+  -webkit-mask: linear-gradient(90deg, #000 40%, transparent);
+}
+
+/* ---------- Símbolo (escama + olho) ---------- */
+.lz-mark { display: block; overflow: visible; }
+.lz-mark .eye-lid { transform-origin: 50px 52px; animation: lz-blink 9s infinite; }
+.lz-mark.no-blink .eye-lid { animation: none; }
+@keyframes lz-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(.08); }
+}
+
+/* ---------- Plataforma ---------- */
+.pf { display: inline-block; width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); flex: none; }
+.pf.twitch { background: var(--p-twitch); }
+.pf.youtube { background: var(--p-youtube); }
+.pf.kick { background: var(--p-kick); }
+.pf.livepix { background: var(--p-livepix); }
+.pf.manual { background: var(--gold); }
+
+/* ---------- Fundo de cenas cheias ---------- */
+.lz-backdrop { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, var(--obs-2) 0%, var(--obs-0) 55%, var(--obs-0) 100%); }
+.lz-backdrop .scales {
+  position: absolute; inset: -40px; background: var(--tex-scales); background-size: 64px auto; opacity: .55;
+  -webkit-mask: radial-gradient(70% 65% at 50% 46%, transparent 30%, #000 85%);
+  animation: lz-drift 120s linear infinite;
+}
+.lz-backdrop .glow {
+  position: absolute; width: 1100px; height: 1100px; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(var(--jade-rgb), .10), transparent 70%);
+  animation: lz-breathe 9s ease-in-out infinite;
+}
+.lz-backdrop .grain {
+  position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes lz-drift { from { background-position: 0 0; } to { background-position: 0 -640px; } }
+@keyframes lz-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+
+/* ---------- Utilidades ---------- */
+.hidden { opacity: 0 !important; visibility: hidden; }
+.fade { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+
+/* Slot do símbolo da marca (logo enviada ou símbolo padrão) */
+.lz-markslot { display: inline-flex; line-height: 0; }
+.lz-logo { display: block; }

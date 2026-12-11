@@ -1,0 +1,22 @@
+{
+  "name": "lyzard-streaming-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Servidor local do ecossistema Lyzard: overlays, alertas, chat multiplataforma, 'Jogando agora' e controle do OBS.",
+  "main": "src/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "setup-obs": "node scripts/setup-obs.js",
+    "sync-multistream": "node scripts/sync-multi-rtmp.js",
+    "check": "node scripts/check-system.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "obs-websocket-js": "^5.0.6",
+    "ws": "^8.18.0"
+  }
+}

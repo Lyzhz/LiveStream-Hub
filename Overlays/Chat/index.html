@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><title>Lyzard • Chat</title>
+<style>#stage{position:absolute;left:0;top:0;transform-origin:0 0}</style></head>
+<body>
+<!-- Browser Source recomendada: 600×900 (largura de desenho 480 px). Parâmetros: ?opacity=0.6 (sobrepõe o painel) -->
+<div id="stage"><div id="chat"></div></div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script>
+<script>
+  const st = document.getElementById('stage');
+  const fit = () => { const s = innerWidth / 480; st.style.width = '480px'; st.style.height = (innerHeight / s) + 'px'; st.style.transform = 'scale(' + s + ')'; };
+  addEventListener('resize', fit); fit();
+  const chat = LyzardComponents.Chat(document.getElementById('chat'));
+  const op = Lyzard.params.get('opacity');
+  Lyzard.connect({
+    settings: (s) => { const c = structuredClone(s); if (op !== null) c.chat.backgroundOpacity = Number(op); chat.setSettings(c); },
+    hello: (h) => chat.backlog(h.chat),
+    chat: (m) => chat.add(m), chatDelete: (d) => chat.deleteMessage(d), chatClearUser: (d) => chat.clearUser(d), chatClear: (d) => chat.clearPlatform(d),
+  });
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><link rel="stylesheet" href="/Overlays/Common/css/scene.css"><title>Lyzard • Ending</title><style>
+.center { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.center .lz-mark { width: 120px; height: auto; }
+.center .eyebrow { margin-top: 30px; font-size: 16px; }
+.center .sc-title { margin-top: 18px; font-size: 120px; }
+.next { margin-top: 50px; --cut: 14px; display: inline-flex; gap: 22px; align-items: center; padding: 20px 34px; }
+.next .eyebrow { margin: 0; font-size: 14px; }
+.next .when { font-family: var(--f-display); font-weight: 700; font-size: 34px; }
+.next.off { display: none; }
+.walker { bottom: 128px; opacity: .1; animation-duration: 70s; }
+</style></head><body>
+<div id="stage">
+  <div class="walker"><img src="/Branding/Illustrations/lizard-topdown.svg" alt=""></div>
+  <div class="center">
+    <div id="mark"></div>
+    <div class="eyebrow">Fim de transmissão</div>
+    <div class="sc-title" id="title"></div>
+    <div class="sc-sub" id="sub"></div>
+    <div class="next plate off" id="next"><span class="eyebrow">Próximas lives</span><span class="when" id="when"></span></div>
+  </div>
+</div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script><script src="/Overlays/Common/js/scene.js"></script>
+<script>
+  document.getElementById('mark').innerHTML = Lyzard.markSVG({ size: 120 });
+  LyzardScene.Scene({ sub: 'Fim de transmissão' }).on('settings', (s) => {
+    document.getElementById('title').textContent = s.scenes.ending.title;
+    document.getElementById('sub').textContent = s.scenes.ending.subtitle;
+    document.getElementById('when').textContent = s.channel.schedule || '';
+    document.getElementById('next').classList.toggle('off', !s.channel.schedule);
+  }).start();
+</script></body></html>

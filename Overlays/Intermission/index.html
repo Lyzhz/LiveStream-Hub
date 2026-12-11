@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><link rel="stylesheet" href="/Overlays/Common/css/scene.css"><title>Lyzard • Intervalo</title><style>
+.left { position: absolute; left: 120px; top: 250px; width: 1080px; }
+.left .sc-title { font-size: 140px; }
+.saving { display: flex; gap: 10px; margin-top: 44px; }
+.saving svg { width: 30px; height: 36px; }
+.saving svg path { fill: var(--obs-2); stroke: var(--line-2); stroke-width: 6; transition: fill .3s; }
+.saving svg.on path { fill: var(--jade); stroke: var(--jade); }
+.next { margin-top: 48px; --cut: 14px; display: inline-flex; flex-direction: column; padding: 18px 30px; max-width: 900px; }
+.next .eyebrow { font-size: 13px; }
+.next .what { font-family: var(--f-display); font-weight: 700; font-size: 38px; margin-top: 8px; }
+.next.off { display: none; }
+.sc-slot.cam { left: 120px; top: 760px; width: 384px; height: 216px; display: none; }
+.sc-panel.chat { left: 1312px; top: 150px; width: 536px; height: 780px; }
+</style></head><body>
+<div id="stage">
+  <div class="left">
+    <div class="eyebrow">Pausa entre jogos</div>
+    <div class="sc-title" id="title">Intervalo</div>
+    <div class="sc-sub" id="sub"></div>
+    <div class="saving" id="saving"></div>
+    <div class="next plate off" id="next"><div class="eyebrow">A seguir</div><div class="what" id="what"></div></div>
+  </div>
+  <div class="sc-panel chat plate"><div class="eyebrow">Chat da live</div><div class="chat-host" id="chat"></div></div>
+</div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script><script src="/Overlays/Common/js/scene.js"></script>
+<script>
+  const { Scene } = LyzardScene;
+  const saving = document.getElementById('saving');
+  const SCALE = '<svg viewBox="-4 -4 108 128"><path d="M50 0 C78 0 100 18 100 44 C100 74 74 100 50 120 C26 100 0 74 0 44 C0 18 22 0 50 0 Z"/></svg>';
+  for (let i = 0; i < 14; i++) saving.insertAdjacentHTML('beforeend', SCALE);
+  let k = 0; setInterval(() => { [...saving.children].forEach((n, i) => n.classList.toggle('on', i <= k % 16 && k % 16 < 14)); k++; }, 380);
+  let s = null, np = null;
+  function renderNext() {
+    if (!s) return;
+    const what = s.scenes.intermission.nextUp || (np && (np.visible ? np.game : np.upcoming)) || '';
+    document.getElementById('what').textContent = what;
+    document.getElementById('next').classList.toggle('off', !what);
+  }
+  const sc = Scene({ sub: 'Intervalo' });
+  sc.mountChat(document.getElementById('chat'));
+  sc.on('settings', (x) => { s = x; document.getElementById('title').textContent = x.scenes.intermission.title; document.getElementById('sub').textContent = x.scenes.intermission.subtitle; renderNext(); })
+    .on('nowPlaying', (p) => { np = p; renderNext(); }).start();
+</script></body></html>

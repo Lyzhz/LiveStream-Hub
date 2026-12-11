@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><link rel="stylesheet" href="/Overlays/Common/css/scene.css"><title>Lyzard • Starting Soon</title><style>
+.center { position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.center .lz-mark { width: 150px; height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+.center .eyebrow { margin-top: 34px; font-size: 16px; }
+.center .sc-title { margin-top: 18px; font-size: 112px; }
+.row { display: flex; align-items: stretch; gap: 22px; margin-top: 44px; }
+.count { --cut: 14px; padding: 18px 34px 16px; display: flex; flex-direction: column; align-items: center; min-width: 250px; }
+.count .num { font-family: var(--f-display); font-weight: 700; font-size: 64px; letter-spacing: .04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.count .lbl { font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: .3em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
+.today { --cut: 14px; padding: 18px 34px 16px; display: flex; flex-direction: column; justify-content: center; max-width: 720px; }
+.today .lbl { font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: .26em; color: var(--jade); text-transform: uppercase; }
+.today .game { font-family: var(--f-display); font-weight: 700; font-size: 34px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today.off { display: none; }
+</style></head><body>
+<!-- Parâmetro opcional: ?min=10 (sobrepõe a contagem do painel). Configure a fonte para "Atualizar navegador quando a cena se tornar ativa". -->
+<div id="stage">
+  <div class="walker"><img src="/Branding/Illustrations/lizard-topdown.svg" alt=""></div>
+  <div class="center">
+    <div id="mark"></div>
+    <div class="eyebrow">Transmissão ao vivo</div>
+    <div class="sc-title" id="title">A live já vai começar</div>
+    <div class="sc-sub" id="sub"></div>
+    <div class="row">
+      <div class="count plate"><div class="num" id="clock">05:00</div><div class="lbl" id="clockLbl">começa em</div></div>
+      <div class="today plate off" id="today"><div class="lbl">Na tela hoje</div><div class="game" id="game"></div></div>
+    </div>
+  </div>
+</div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script><script src="/Overlays/Common/js/scene.js"></script>
+<script>
+  const { markSVG, params } = Lyzard; const { Scene, pad } = LyzardScene;
+  document.getElementById('mark').innerHTML = markSVG({ size: 150 });
+  let end = null;
+  function setMinutes(m) { if (end === null) end = Date.now() + m * 60000; }
+  function tick() {
+    const left = end === null ? 0 : (end - Date.now()) / 1000;
+    const clock = document.getElementById('clock'), lbl = document.getElementById('clockLbl');
+    if (left > 0) { clock.textContent = pad(left / 60) + ':' + pad(left % 60); lbl.textContent = 'começa em'; }
+    else { clock.textContent = 'JÁ JÁ'; lbl.textContent = 'segura aí'; }
+  }
+  setInterval(tick, 250);
+  Scene({ sub: '@tagline' })
+    .on('settings', (s) => {
+      document.getElementById('title').textContent = s.scenes.startingSoon.title;
+      document.getElementById('sub').textContent = s.scenes.startingSoon.subtitle;
+      setMinutes(params.has('min') ? Number(params.get('min')) : s.scenes.startingSoon.countdownMinutes); tick();
+    })
+    .on('nowPlaying', (p) => {
+      const g = p && (p.visible ? p.game : p.upcoming);
+      document.getElementById('game').textContent = g || '';
+      document.getElementById('today').classList.toggle('off', !g);
+    }).start();
+</script></body></html>

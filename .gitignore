@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+Server/.env
+Server/data/livepix.json
+Server/data/tokens.enc
+
+# Logs
+logs/
+Server/logs/
+*.log
+
+# Runtime / cache data
+Server/data/now-playing-cache.json
+Server/data/thumbs/
+
+# OS / editor
+.DS_Store
+Thumbs.db

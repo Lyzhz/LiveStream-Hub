@@ -1,0 +1,705 @@
+{
+  "name": "Lyzard - Streaming Ecosystem",
+  "DesktopAudioDevice1": {
+    "name": "Áudio do desktop",
+    "uuid": "52f39d55-a161-407e-a253-f82c294da152",
+    "id": "wasapi_output_capture",
+    "versioned_id": "wasapi_output_capture",
+    "settings": {
+      "device_id": "default"
+    },
+    "mixers": 255,
+    "volume": 1,
+    "enabled": true,
+    "muted": false
+  },
+  "AuxAudioDevice1": {
+    "name": "Microfone Fifine",
+    "uuid": "c369ac13-744c-40ba-a7c6-0474aa8025eb",
+    "id": "wasapi_input_capture",
+    "versioned_id": "wasapi_input_capture",
+    "settings": {
+      "device_id": "{0.0.1.00000000}.{c9665796-344b-498f-8f44-b0f808ffc163}"
+    },
+    "mixers": 255,
+    "volume": 1,
+    "enabled": true,
+    "muted": false,
+    "filters": [
+      {
+        "name": "1. Supressão de Ruído (RNNoise)",
+        "uuid": "e5264f2e-41c8-4840-8430-920686e164b2",
+        "id": "noise_suppress_filter_v2",
+        "versioned_id": "noise_suppress_filter_v2",
+        "settings": {
+          "method": "rnnoise"
+        },
+        "enabled": true
+      },
+      {
+        "name": "2. Portão de Ruído (Noise Gate)",
+        "uuid": "f74ffbc8-4589-4b7f-9d94-2f9aac339d75",
+        "id": "noise_gate_filter",
+        "versioned_id": "noise_gate_filter",
+        "settings": {
+          "close_threshold": -38,
+          "open_threshold": -32,
+          "attack_time": 25,
+          "hold_time": 200,
+          "release_time": 150
+        },
+        "enabled": true
+      },
+      {
+        "name": "3. Compressor Vocal",
+        "uuid": "460dbfe7-ed31-49d3-9f76-ed1c2b4a6dda",
+        "id": "compressor_filter",
+        "versioned_id": "compressor_filter",
+        "settings": {
+          "ratio": 3.5,
+          "threshold": -18,
+          "attack_time": 6,
+          "release_time": 60,
+          "output_gain": 3
+        },
+        "enabled": true
+      },
+      {
+        "name": "4. Limitador Anti-Pico",
+        "uuid": "cb92f835-1863-404c-944f-50b2a1484133",
+        "id": "limiter_filter",
+        "versioned_id": "limiter_filter",
+        "settings": {
+          "threshold": -1.5,
+          "release_time": 60
+        },
+        "enabled": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Webcam Fifine",
+      "uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+      "id": "dshow_input",
+      "versioned_id": "dshow_input",
+      "settings": {
+        "video_device_id": "fifine Video Capture:\\\\?\\usb#22vid_3142&pid_0003&mi_00#227&e495b26&0&0000#22{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\global",
+        "last_video_device_id": "fifine Video Capture:\\\\?\\usb#22vid_3142&pid_0003&mi_00#227&e495b26&0&0000#22{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\global"
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Captura de Jogo Principal",
+      "uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+      "id": "game_capture",
+      "versioned_id": "game_capture",
+      "settings": {
+        "capture_mode": "any_fullscreen",
+        "allow_transparency": false,
+        "cursor": true
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Overlay - Gameplay Top-Left",
+      "uuid": "17df7d03-8cea-4291-911b-c05bed00d93e",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/gameplay-tl",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay - Cam Top-Left",
+      "uuid": "fee3de8a-7020-412f-8a3e-884874b0e330",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Captura de Jogo Principal",
+            "source_uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 45,
+              "y": 40
+            },
+            "scale": {
+              "x": 0.21875,
+              "y": 0.21875
+            }
+          },
+          {
+            "name": "Overlay - Gameplay Top-Left",
+            "source_uuid": "17df7d03-8cea-4291-911b-c05bed00d93e",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Gameplay Top-Right",
+      "uuid": "0c4b5a49-a632-4037-9259-3f3e9bd55635",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/gameplay-tr",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay - Cam Top-Right",
+      "uuid": "2afcca30-662a-4d57-a031-00fdae1c79c6",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Captura de Jogo Principal",
+            "source_uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 1455,
+              "y": 40
+            },
+            "scale": {
+              "x": 0.21875,
+              "y": 0.21875
+            }
+          },
+          {
+            "name": "Overlay - Gameplay Top-Right",
+            "source_uuid": "0c4b5a49-a632-4037-9259-3f3e9bd55635",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Gameplay Bottom-Left",
+      "uuid": "e5c12d46-2ce2-4e8c-859b-01b99a76c3b0",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/gameplay-bl",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay - Cam Bottom-Left",
+      "uuid": "359f78d8-7801-4c87-962f-99a53fb59aca",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Captura de Jogo Principal",
+            "source_uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 45,
+              "y": 804
+            },
+            "scale": {
+              "x": 0.21875,
+              "y": 0.21875
+            }
+          },
+          {
+            "name": "Overlay - Gameplay Bottom-Left",
+            "source_uuid": "e5c12d46-2ce2-4e8c-859b-01b99a76c3b0",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Gameplay Bottom-Right",
+      "uuid": "f9cbacb4-436c-46d5-8abb-058ef4890b61",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/gameplay-br",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay - Cam Bottom-Right",
+      "uuid": "bbdd3f5f-770a-4f02-bd57-f47197c4f41d",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Captura de Jogo Principal",
+            "source_uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 1455,
+              "y": 804
+            },
+            "scale": {
+              "x": 0.21875,
+              "y": 0.21875
+            }
+          },
+          {
+            "name": "Overlay - Gameplay Bottom-Right",
+            "source_uuid": "f9cbacb4-436c-46d5-8abb-058ef4890b61",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Starting Soon",
+      "uuid": "da6ff188-ecd7-45bf-bdcd-8a22bdf0502b",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/starting",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Starting Soon",
+      "uuid": "097cd355-ee68-4f4f-92ce-9345d07f390d",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Overlay - Starting Soon",
+            "source_uuid": "da6ff188-ecd7-45bf-bdcd-8a22bdf0502b",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Be Right Back",
+      "uuid": "9de2d6d1-d56a-43aa-a9ca-2b6915f0dba8",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/brb",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Be Right Back",
+      "uuid": "3eb72242-ecbd-4dc5-866e-c5690a2c0ec6",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Overlay - Be Right Back",
+            "source_uuid": "9de2d6d1-d56a-43aa-a9ca-2b6915f0dba8",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Just Chatting",
+      "uuid": "d07a98d2-5fba-408a-8c4a-26022ce3bad4",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/chatting",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Just Chatting",
+      "uuid": "8b030ca8-d313-44b1-808d-59f67b0e19a1",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 50,
+              "y": 120
+            },
+            "scale": {
+              "x": 0.63,
+              "y": 0.63
+            }
+          },
+          {
+            "name": "Overlay - Just Chatting",
+            "source_uuid": "d07a98d2-5fba-408a-8c4a-26022ce3bad4",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Intermission",
+      "uuid": "80354eff-9a14-4774-9246-890ca52626ff",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/intermission",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Intermission",
+      "uuid": "62f16645-eb84-41ed-bac8-988907297d39",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Captura de Jogo Principal",
+            "source_uuid": "4c63a22b-2cb5-41d6-a717-cb1f052d8706",
+            "visible": true,
+            "pos": {
+              "x": 50,
+              "y": 120
+            },
+            "scale": {
+              "x": 0.63,
+              "y": 0.48
+            }
+          },
+          {
+            "name": "Webcam Fifine",
+            "source_uuid": "8ede17d2-5f92-4e09-a9ec-2d9fd835d33c",
+            "visible": true,
+            "pos": {
+              "x": 50,
+              "y": 660
+            },
+            "scale": {
+              "x": 0.26,
+              "y": 0.3
+            }
+          },
+          {
+            "name": "Overlay - Intermission",
+            "source_uuid": "80354eff-9a14-4774-9246-890ca52626ff",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Ending Stream",
+      "uuid": "4df5186e-2a14-49da-9a1a-c27928711ce3",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/ending",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Ending Stream",
+      "uuid": "746f738c-4d53-4f8a-aba3-07e772143b0e",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Overlay - Ending Stream",
+            "source_uuid": "4df5186e-2a14-49da-9a1a-c27928711ce3",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overlay - Offline",
+      "uuid": "81040b7d-334a-4d31-881b-44db1f17c127",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:3333/overlay/offline",
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "restart_when_active": false,
+        "shutdown": false,
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "volume": 1,
+      "enabled": true
+    },
+    {
+      "name": "Offline",
+      "uuid": "985c34c7-6c75-4ed2-ba5e-c76b52ae7623",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "name": "Overlay - Offline",
+            "source_uuid": "81040b7d-334a-4d31-881b-44db1f17c127",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "scene_order": [
+    {
+      "name": "Gameplay - Cam Top-Left"
+    },
+    {
+      "name": "Gameplay - Cam Top-Right"
+    },
+    {
+      "name": "Gameplay - Cam Bottom-Left"
+    },
+    {
+      "name": "Gameplay - Cam Bottom-Right"
+    },
+    {
+      "name": "Just Chatting"
+    },
+    {
+      "name": "Intermission"
+    },
+    {
+      "name": "Starting Soon"
+    },
+    {
+      "name": "Be Right Back"
+    },
+    {
+      "name": "Ending Stream"
+    },
+    {
+      "name": "Offline"
+    }
+  ],
+  "current_scene": "Gameplay - Cam Top-Left",
+  "current_program_scene": "Gameplay - Cam Top-Left",
+  "current_transition": "Esmaecer",
+  "transition_duration": 300,
+  "resolution": {
+    "x": 1920,
+    "y": 1080
+  },
+  "version": 2
+}

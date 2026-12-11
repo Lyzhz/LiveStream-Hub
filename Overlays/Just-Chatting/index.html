@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><link rel="stylesheet" href="/Overlays/Common/css/scene.css"><title>Lyzard • Just Chatting</title><style>
+.sc-slot.cam { left: 72px; top: 150px; width: 1216px; height: 684px; }
+.under { position: absolute; left: 72px; top: 862px; width: 1216px; display: flex; align-items: center; justify-content: space-between; }
+.under .sc-title { font-size: 44px; text-transform: none; }
+.sc-panel.chat { left: 1316px; top: 150px; width: 532px; height: 780px; }
+</style></head><body>
+<!-- A webcam (cena "[Lyzard] Webcam") é posicionada pelo OBS sobre a área 72,150 → 1216×684 (em 1920×1080). -->
+<div id="stage">
+  <div class="sc-slot cam"><span>CÂMERA</span></div>
+  <div class="under"><div class="sc-title" id="title">Papo na toca</div><div class="np-inline" id="np"></div></div>
+  <div class="sc-panel chat plate"><div class="eyebrow">Chat da live</div><div class="chat-host" id="chat"></div></div>
+</div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script><script src="/Overlays/Common/js/scene.js"></script>
+<script>
+  const { el } = Lyzard; const { Scene } = LyzardScene;
+  const sc = Scene({ sub: 'Just Chatting' });
+  sc.mountChat(document.getElementById('chat'));
+  sc.on('settings', (s) => { document.getElementById('title').textContent = s.scenes.justChatting.title; })
+    .on('nowPlaying', (p) => {
+      const host = document.getElementById('np'); host.textContent = '';
+      if (p && p.visible) { host.appendChild(el('span', 'eyebrow', p.label || 'Jogando agora')); host.appendChild(el('b', null, p.game)); }
+    }).start();
+</script></body></html>

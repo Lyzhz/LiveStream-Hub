@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/Overlays/Common/css/lyzard.css"><link rel="stylesheet" href="/Overlays/Common/css/components.css"><title>Lyzard • Jogando agora</title>
+<style>#np{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px}#np[data-align=center]{justify-content:center}#np[data-align=right]{justify-content:flex-end}</style></head>
+<body>
+<!-- Browser Source recomendada: 1000×150. Parâmetros: ?align=left|center|right &size=sm|md|lg &style=plate|minimal -->
+<div id="stage"><div id="np"></div></div>
+<script src="/Overlays/Common/js/lyzard.js"></script><script src="/Overlays/Common/js/components.js"></script>
+<script>
+  const { params, stage, connect } = Lyzard;
+  stage(document.getElementById('stage'), 800, 120);
+  const host = document.getElementById('np'); host.dataset.align = params.get('align') || 'left';
+  const np = LyzardComponents.NowPlaying(host, { force: { size: params.get('size'), style: params.get('style') } });
+  connect({ settings: (s) => np.setSettings(s), nowPlaying: (p) => np.set(p) });
+</script>
+</body></html>

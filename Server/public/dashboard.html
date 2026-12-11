@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyzard • Painel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/Overlays/Common/css/lyzard.css">
+<link rel="stylesheet" href="/public/dashboard.css">
+</head>
+<body>
+<aside>
+  <div class="side-brand"><span id="logo"></span><div><b data-brand-name>LYZARD</b><small>Central da live</small></div></div>
+  <nav class="side-nav" id="nav">
+    <a href="#inicio" data-page="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</a>
+    <a href="#conexoes" data-page="conexoes"><svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>Conexões<span class="badge" id="connBadge" hidden></span></a>
+    <a href="#alertas" data-page="alertas"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alertas</a>
+    <a href="#chat" data-page="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Chat</a>
+    <a href="#jogo" data-page="jogo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.5" cy="14" r=".8"/></svg>Jogando agora</a>
+    <a href="#aparencia" data-page="aparencia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.6-1.3.2-2.7 1.6-2.7H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Aparência</a>
+    <a href="#transicoes" data-page="transicoes"><svg viewBox="0 0 24 24"><path d="M4 6h7v12H4z"/><path d="M13 6h7v12h-7z" opacity=".45"/><path d="M9 12h6m-2-2 2 2-2 2"/></svg>Transições</a>
+    <a href="#cenas" data-page="cenas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg>Cenas e textos</a>
+    <a href="#thumbs" data-page="thumbs"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="16" cy="9" r="1.6"/></svg>Thumbnails</a>
+    <a href="#obs" data-page="obs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M5 16l4-2.5M19 16l-4-2.5"/></svg>OBS</a>
+    <a href="#obssetup" data-page="obssetup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configurar OBS</a>
+    <a href="#fontes" data-page="fontes"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Browser Sources</a>
+    <a href="#logs" data-page="logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Registros</a>
+  </nav>
+  <div class="side-foot">
+    <div class="line"><span class="dot" id="dotSrv"></span><span id="txtSrv">Servidor…</span></div>
+    <div class="line"><span class="dot" id="dotObs"></span><span id="txtObs">OBS…</span></div>
+    <button class="ghost restart" id="wizardBtn"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Assistente</button>
+    <button class="restart" id="restartBtn" title="Reinicia o servidor sem fechar a janela (útil depois de mudar o .env)"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Reiniciar servidor</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div><h1 id="pageTitle">Início</h1><div class="sub" id="pageSub"></div></div>
+    <div class="row" style="gap:14px"><div class="live-strip" id="liveStrip"></div><button class="ghost mode-btn" id="modeBtn" title="Modo ao vivo: deixa a página Início só com o que importa durante a live"><span class="mode-dot"></span><span id="modeTxt">Modo ao vivo: auto</span></button><button class="clip-btn" id="clipBtn" title="Salva os últimos 60 segundos (atalho no OBS: Ctrl+Alt+C)"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Salvar clipe</button></div>
+  </div>
+  <div class="content" id="content">
+    <div class="banners" id="banners"></div>
+
+    <!-- ======================= INÍCIO ======================= -->
+    <section class="page" id="p-inicio" data-title="Início" data-sub="Visão geral da sua live">
+      <div class="cols c-main-side">
+        <div class="cols">
+          <div class="card hero">
+            <div class="eyebrow" id="heroLabel">Jogando agora</div>
+            <div class="big" id="heroGame" style="margin-top:10px">—</div>
+            <div class="muted" id="heroSub" style="margin-top:8px"></div>
+          </div>
+          <div class="card">
+            <h2>Trocar de cena</h2>
+            <p class="lead">Clique para colocar a cena no ar no OBS.</p>
+            <div class="scene-btns" id="homeScenes"></div>
+          </div>
+          <div class="card">
+            <h2>Últimos eventos</h2>
+            <p class="lead">Follows, inscrições, raids e doações que chegaram (testes aparecem marcados).</p>
+            <div class="feed" id="homeFeed"></div>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="card" data-live-only id="liveHealthCard">
+            <div class="row between"><h2>Saúde da live</h2><span class="pill err" id="liveClock">AO VIVO</span></div>
+            <div class="health" id="liveHealth"></div>
+          </div>
+          <div class="card" data-live-only>
+            <div class="row between"><h2>Chat</h2><span class="muted small">Twitch, YouTube e Kick</span></div>
+            <div class="mini-chat" id="miniChat"><div class="muted small">As mensagens aparecem aqui.</div></div>
+          </div>
+          <div class="card" data-hide-live>
+            <h2 id="stepsTitle">Primeiros passos</h2>
+            <p class="lead" id="stepsLead">O que falta para tudo funcionar de verdade.</p>
+            <div class="steps" id="steps"></div>
+          </div>
+          <div class="card" data-hide-live>
+            <h2>Teste rápido</h2>
+            <p class="lead">Dispara um evento de demonstração nos overlays abertos.</p>
+            <div class="row" id="quickTests"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONEXÕES ======================= -->
+    <section class="page" id="p-conexoes" data-title="Conexões" data-sub="Contas das plataformas e o OBS">
+      <div class="cols c2" id="connCards"></div>
+    </section>
+
+    <!-- ======================= ALERTAS ======================= -->
+    <section class="page" id="p-alertas" data-title="Alertas" data-sub="Textos, sons e duração de cada evento — com prévia ao vivo">
+      <div class="cols c-main-side">
+        <div class="cols">
+          <div class="card">
+            <h2>Geral</h2>
+            <div class="fields f2" style="margin-top:12px">
+              <div><label class="switch">Alertas ligados<input type="checkbox" data-path="alerts.enabled"></label></div>
+              <label>Volume dos sons <input type="range" min="0" max="1" step="0.05" data-path="alerts.volume"></label>
+            </div>
+            <div class="muted small" style="margin-top:16px">Variáveis que você pode usar nos textos:</div>
+            <div class="vars"><code>{user}</code><code>{amount}</code><code>{months}</code><code>{count}</code><code>{viewers}</code><code>{tier}</code><code>{level}</code><code>{message}</code></div>
+            <div class="muted small" style="margin-top:12px">Para usar outros sons, coloque arquivos .wav ou .mp3 em <code>Overlays/Common/audio</code> e escolha no evento.</div>
+          </div>
+          <div class="card">
+            <h2>Apoios épicos</h2>
+            <p class="lead">Apoios grandes ganham uma versão maior, mais longa, dourada e com som próprio. Defina a partir de quanto.</p>
+            <div class="fields f2" style="margin-top:6px">
+              <div><label class="switch">Versão épica ligada<input type="checkbox" data-path="alerts.epic.enabled"></label></div>
+              <label>Selo do alerta <input type="text" data-path="alerts.epic.label"></label>
+              <label>Tempo extra na tela (ms) <input type="number" min="0" max="15000" step="500" data-path="alerts.epic.extraMs"></label>
+              <label>Som <select data-path="alerts.epic.sound" id="epicSound"></select></label>
+            </div>
+            <div class="fields" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+              <label>Reinscrição / marco (meses) <input type="number" min="1" data-path="alerts.epic.resubMonths"></label>
+              <label>Presentes (inscrições) <input type="number" min="1" data-path="alerts.epic.giftCount"></label>
+              <label>Bits <input type="number" min="1" data-path="alerts.epic.bits"></label>
+              <label>Raid (pessoas) <input type="number" min="1" data-path="alerts.epic.raidViewers"></label>
+              <label>Super Chat (valor) <input type="number" min="1" data-path="alerts.epic.superchat"></label>
+              <label>Kicks <input type="number" min="1" data-path="alerts.epic.kicks"></label>
+              <label>LivePix (R$) <input type="number" min="1" data-path="alerts.epic.livepix"></label>
+            </div>
+            <div class="row" style="margin-top:14px"><button id="testEpic">Testar alerta épico</button><span class="muted small">Follow, inscrição nova e novo membro sempre usam a versão normal.</span></div>
+          </div>
+          <div class="card">
+            <h2>Eventos</h2>
+            <p class="lead">Clique em um evento para editar.</p>
+            <div id="alertTypes"></div>
+          </div>
+        </div>
+        <div class="sticky">
+          <div class="card">
+            <h2>Prévia</h2>
+            <p class="lead">Exatamente o que aparece no OBS.</p>
+            <div class="preview game" data-src="/overlay/alerts?preview=1&mute=1" data-w="1280" data-h="360" style="aspect-ratio:1280/360"></div>
+            <div class="row" style="margin-top:14px"><button class="primary" id="previewAlertBtn">Testar evento aberto</button><label class="switch" style="border:0;padding:0;gap:10px">Som na prévia<input type="checkbox" id="previewSound"></label></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CHAT ======================= -->
+    <section class="page" id="p-chat" data-title="Chat" data-sub="Twitch, YouTube e Kick juntos em um só chat">
+      <div class="cols c-main-side">
+        <div class="cols">
+          <div class="card">
+            <h2>Plataformas</h2>
+            <div style="margin-top:8px">
+              <label class="switch"><span><span class="pf twitch"></span>&nbsp; Twitch</span><input type="checkbox" data-path="chat.platforms.twitch"></label>
+              <label class="switch"><span><span class="pf youtube"></span>&nbsp; YouTube</span><input type="checkbox" data-path="chat.platforms.youtube"></label>
+              <label class="switch"><span><span class="pf kick"></span>&nbsp; Kick</span><input type="checkbox" data-path="chat.platforms.kick"></label>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Aparência</h2>
+            <div class="fields f2" style="margin-top:12px">
+              <label>Mensagens na tela <input type="number" min="1" max="50" data-path="chat.maxMessages"></label>
+              <label>Tamanho do texto (px) <input type="number" min="12" max="40" data-path="chat.fontSize"></label>
+              <label>Transparência do fundo <input type="range" min="0" max="1" step="0.02" data-path="chat.backgroundOpacity"></label>
+              <label>Sumir depois de (segundos, 0 = nunca) <input type="number" min="0" max="600" data-path="chat.fadeAfterSec"></label>
+            </div>
+            <div style="margin-top:10px">
+              <label class="switch">Mostrar nome da plataforma<input type="checkbox" data-path="chat.showPlatformTag"></label>
+              <label class="switch">Mostrar selos (Mod, Sub, VIP, Membro)<input type="checkbox" data-path="chat.showBadges"></label>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Filtros</h2>
+            <label class="switch">Esconder comandos (mensagens que começam com !)<input type="checkbox" data-path="chat.hideCommands"></label>
+            <div class="fields f2" style="margin-top:12px">
+              <label>Palavras bloqueadas — uma por linha <textarea data-path="chat.blockedWords" data-list placeholder="ex.: spoiler"></textarea></label>
+              <label>Usuários ignorados (bots) — um por linha <textarea data-path="chat.ignoredUsers" data-list></textarea></label>
+              <label>Tamanho máximo da mensagem <input type="number" min="20" max="500" data-path="chat.maxLength"></label>
+            </div>
+            <p class="notice info small" style="margin-top:14px">A moderação das plataformas é respeitada: mensagens apagadas, timeouts, banimentos e "limpar chat" somem do overlay na hora.</p>
+          </div>
+        </div>
+        <div class="sticky">
+          <div class="card">
+            <h2>Prévia</h2>
+            <p class="lead">Envie mensagens de teste para conferir.</p>
+            <div class="preview game" data-src="/overlay/chat?preview=1" data-w="600" data-h="760" style="aspect-ratio:600/760"></div>
+            <div class="row" style="margin-top:14px">
+              <button data-chat="twitch"><span class="pf twitch"></span>Twitch</button><button data-chat="youtube"><span class="pf youtube"></span>YouTube</button><button data-chat="kick"><span class="pf kick"></span>Kick</button>
+              <button class="ghost" id="clearChat">Limpar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= JOGANDO AGORA ======================= -->
+    <section class="page" id="p-jogo" data-title="Jogando agora" data-sub="Detectado automaticamente pela categoria da live na Twitch">
+      <div class="cols c-main-side">
+        <div class="cols">
+          <div class="card hero"><div class="eyebrow">Estado atual</div><div class="big" id="npBig" style="margin-top:10px">—</div><div class="muted" id="npWhy" style="margin-top:8px"></div><div id="npPlatforms" style="margin-top:16px" class="small"></div></div>
+          <div class="card">
+            <h2>Aparência</h2>
+            <div style="margin-top:6px"><label class="switch">Mostrar nos overlays<input type="checkbox" data-path="nowPlaying.enabled"></label></div>
+            <div class="fields f2" style="margin-top:12px">
+              <label>Texto do rótulo <input type="text" data-path="nowPlaying.label"></label>
+              <label>Posição nas cenas de gameplay <select data-path="nowPlaying.position"><option value="auto">Automática (lado oposto da webcam)</option><option value="top-left">Superior esquerda</option><option value="top-right">Superior direita</option><option value="top-center">Superior centro</option><option value="bottom-left">Inferior esquerda</option><option value="bottom-right">Inferior direita</option></select></label>
+              <label>Tamanho <select data-path="nowPlaying.size"><option value="sm">Pequeno</option><option value="md">Médio</option><option value="lg">Grande</option></select></label>
+              <label>Estilo <select data-path="nowPlaying.style"><option value="plate">Placa com fundo</option><option value="minimal">Minimalista (só texto)</option></select></label>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Substituição manual</h2>
+            <p class="lead">Opcional. Deixe vazio para usar a detecção automática.</p>
+            <input type="text" data-path="nowPlaying.override" placeholder="Ex.: Hollow Knight: Silksong">
+          </div>
+        </div>
+        <div class="sticky"><div class="card"><h2>Prévia (gameplay)</h2><p class="lead">Webcam no canto superior esquerdo.</p><div class="preview game" data-src="/overlay/gameplay-tl?preview=1" data-w="1920" data-h="1080"></div></div></div>
+      </div>
+    </section>
+
+    <!-- ======================= CENAS ======================= -->
+    <section class="page" id="p-cenas" data-title="Cenas e textos" data-sub="Prévia de cada tela e os textos que aparecem nelas">
+      <div class="card">
+        <h2>Seu canal</h2>
+        <p class="lead">Aparece no rodapé das telas e nos painéis.</p>
+        <div class="fields" style="grid-template-columns:repeat(3,1fr)">
+          <label>Twitch (usuário) <input type="text" data-path="channel.twitch"></label>
+          <label>YouTube (@handle) <input type="text" data-path="channel.youtube"></label>
+          <label>Kick (usuário) <input type="text" data-path="channel.kick"></label>
+          <label>Agenda das lives <input type="text" data-path="channel.schedule"></label>
+          <label>Instagram (opcional) <input type="text" data-path="channel.instagram" placeholder="@seuperfil"></label>
+          <label>Discord (opcional) <input type="text" data-path="channel.discord" placeholder="discord.gg/convite"></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between"><h2>Mensagens rotativas</h2><label class="switch" style="border:0;padding:0;gap:10px">Ligadas<input type="checkbox" data-path="ticker.enabled"></label></div>
+        <p class="lead">Aparecem uma de cada vez no rodapé das telas cheias (Começando, Volto já, Just Chatting, Intervalo, Encerramento e Offline).</p>
+        <div class="fields" style="grid-template-columns:2fr 1fr;align-items:start">
+          <label>Uma mensagem por linha, no formato “Rótulo | texto”
+            <textarea data-path="ticker.messages" data-list rows="7"></textarea></label>
+          <div>
+            <label>Trocar a cada (segundos) <input type="number" min="4" max="60" data-path="ticker.intervalSec"></label>
+            <div class="muted small" style="margin-top:12px">Variáveis: <code>{schedule}</code> <code>{game}</code> <code>{twitch}</code> <code>{youtube}</code> <code>{kick}</code> <code>{instagram}</code> <code>{discord}</code>.<br>Se a variável estiver vazia, a mensagem é pulada. <code>{game}</code> usa o jogo detectado na live.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Moldura da webcam: dia e noite</h2>
+        <p class="lead">No modo automático a moldura muda sozinha pelo relógio do PC: tons claros de dia, azulados com estrelas à noite.</p>
+        <div class="cols c-main-side" style="align-items:start">
+          <div class="cols c2" style="gap:14px">
+            <div class="preview game" data-src="/overlay/webcam-frame?preview=1&theme=day" data-w="1280" data-h="720"></div>
+            <div class="preview game" data-src="/overlay/webcam-frame?preview=1&theme=night" data-w="1280" data-h="720"></div>
+          </div>
+          <div class="fields">
+            <label>Tema <select data-path="webcam.theme"><option value="auto">Automático (pelo horário)</option><option value="day">Sempre dia</option><option value="night">Sempre noite</option></select></label>
+            <label>Noite começa às (hora) <input type="number" min="0" max="23" data-path="webcam.nightStartHour"></label>
+            <label>Noite termina às (hora) <input type="number" min="0" max="23" data-path="webcam.nightEndHour"></label>
+          </div>
+        </div>
+      </div>
+      <div class="cols c3" id="sceneCards"></div>
+    </section>
+
+    <!-- ======================= APARÊNCIA ======================= -->
+    <section class="page" id="p-aparencia" data-title="Aparência" data-sub="Tema, marca, perfis por jogo e transição — muda todos os overlays na hora">
+      <div class="cols c-main-side">
+        <div class="cols">
+          <div class="card">
+            <h2>Temas prontos</h2>
+            <p class="lead">Um clique aplica cores, fontes e textura. Depois dá para ajustar tudo abaixo.</p>
+            <div class="presets" id="presets"></div>
+          </div>
+          <div class="card">
+            <h2>Personalizar</h2>
+            <div class="fields" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px">
+              <label>Principal <input type="color" data-path="theme.primary"></label>
+              <label>Destaque <input type="color" data-path="theme.accent"></label>
+              <label>Secundária <input type="color" data-path="theme.cool"></label>
+              <label>Fundo <input type="color" data-path="theme.surface"></label>
+              <label>Texto <input type="color" data-path="theme.text"></label>
+            </div>
+            <div class="fields f3" style="margin-top:14px">
+              <label>Fonte dos títulos <select data-path="theme.fontDisplay" class="font-select"></select></label>
+              <label>Fonte dos textos <select data-path="theme.fontBody" class="font-select"></select></label>
+              <label>Textura <select data-path="theme.texture"><option value="scales">Escamas</option><option value="hex">Hexágonos</option><option value="dots">Pontos</option><option value="lines">Linhas</option><option value="none">Liso</option></select></label>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Marca</h2>
+            <p class="lead">Aparece na moldura da webcam, nas cenas, nos alertas, na transição e nas thumbnails.</p>
+            <div class="brand-row">
+              <div class="logo-box" id="logoBox"></div>
+              <div class="fields" style="flex:1">
+                <div class="fields f2">
+                  <label>Nome do canal <input type="text" data-path="brand.name" maxlength="24"></label>
+                  <label>Frase curta (tela “Começando”) <input type="text" data-path="brand.tagline" maxlength="40"></label>
+                </div>
+                <div class="row"><label class="btn" style="display:inline-flex;cursor:pointer">Enviar logo…<input type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" id="logoFile" hidden></label><button class="ghost" id="logoRemove">Usar símbolo padrão</button><span class="muted small">PNG/WebP com fundo transparente ou SVG simples, quadrada, até 2 MB.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Textos das cenas e alertas</h2>
+            <p class="lead">Os textos padrão têm o tema “toca do lagarto”. Troque por textos neutros, servem para qualquer canal. Depois é só editar em Alertas e em Cenas e textos.</p>
+            <div class="row"><button id="textsNeutral">Usar textos neutros</button><button class="ghost" id="textsLyzard">Voltar aos textos Lyzard</button></div>
+          </div>
+          <div class="card">
+            <div class="row between"><div><h2>Perfis por jogo</h2><p class="lead" style="margin:0">Quando o jogo detectado contém o nome abaixo, o visual e as mensagens mudam sozinhos.</p></div><button id="profileAdd">Adicionar perfil</button></div>
+            <div class="profiles" id="profiles"></div>
+          </div>
+          <div class="card">
+            <div class="row between"><div><h2>Transição entre cenas</h2><p class="lead" style="margin:0">Mais de 70 animações em 5 estilos (escamas, sólido, pixels, neon e cristal), com cores, ícone e texto à sua escolha.</p></div><a class="btn" href="#transicoes">Escolher transição</a></div>
+          </div>
+        </div>
+        <div class="cols sticky">
+          <div class="card">
+            <h2>Prévia</h2>
+            <div class="preview" data-src="/overlay/starting?preview=1" data-w="1920" data-h="1080" style="margin-top:10px"></div>
+            <div class="preview game" data-src="/overlay/gameplay-tl?preview=1" data-w="1920" data-h="1080" style="margin-top:12px"></div>
+            <div class="row" style="margin-top:12px"><button id="appearTest">Testar alerta</button><button class="ghost" id="appearTestEpic">Testar épico</button></div>
+            <div class="preview game" data-src="/overlay/alerts?preview=1&mute=1" data-w="1920" data-h="1080" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= THUMBNAILS ======================= -->
+    <!-- ======================= TRANSIÇÕES ======================= -->
+    <section class="page" id="p-transicoes" data-title="Transições" data-sub="Escolha a animação, o estilo, as cores, o ícone e o texto — prévia ao vivo e instalação no OBS">
+      <div class="card tr-hero" id="trHero">
+        <div class="tr-stage"><canvas id="trStage" width="960" height="540"></canvas><span class="tr-cut" id="trCut">troca de cena aos 580 ms</span></div>
+        <div class="tr-side">
+          <div class="tr-fam" id="trFam"></div>
+          <h2 id="trName" class="tr-title"></h2>
+          <p class="lead" id="trDesc"></p>
+          <div class="tr-sec" style="margin:4px 0 8px">Prévia com</div>
+          <div class="seg" id="trPrevMode"><button data-m="exemplo">Cenas de exemplo</button><button data-m="obs">Minhas cenas do OBS</button></div>
+          <div class="tr-prev-obs" id="trPrevObs" hidden>
+            <label>De<select id="trSceneA"></select></label><label>Para<select id="trSceneB"></select></label>
+            <button class="ghost" id="trShotRefresh" title="Tirar fotos novas das cenas" aria-label="Atualizar fotos das cenas"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+          </div>
+          <div class="row" style="margin-top:16px"><button class="primary" id="trInstall">Gerar e instalar no OBS</button><button class="ghost" id="trDownload">Baixar .webm</button></div>
+          <div class="muted small" id="trStatus" style="margin-top:10px">A prévia ao lado já mostra o estilo e as cores escolhidas. A gravação leva cerca de 2 segundos.</div>
+        </div>
+      </div>
+      <div class="card" id="trWhereCard">
+        <div class="row between"><div><h2>Onde usar no OBS</h2><p class="lead" style="margin:0">A transição padrão vale para todas as cenas; uma cena pode ter a própria (ela tem prioridade).</p></div><button class="ghost" id="trOvRefresh">Atualizar lista</button></div>
+        <div class="seg" id="trTarget" style="margin-top:16px"><button data-t="all">Todas as cenas</button><button data-t="scenes">Só nas cenas escolhidas</button></div>
+        <div class="tr-scene-tools row" id="trSceneTools" hidden><button class="ghost" id="trSelAll">Marcar todas</button><button class="ghost" id="trSelNone">Desmarcar</button>
+          <label class="tr-obsname">Nome no OBS <input type="text" id="trObsName" maxlength="40"></label></div>
+        <div class="tr-scenes" id="trScenes"></div>
+        <label class="switch" style="margin-top:14px">Refazer as transições instaladas quando o tema ou a marca mudarem<input type="checkbox" id="trAuto"></label>
+        <div class="muted small" id="trWhereHint" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>Personalizar</h2><p class="lead" style="margin:0">Vale para todas as animações da biblioteca.</p></div><button class="ghost" id="trReset">Voltar ao padrão</button></div>
+        <div class="tr-custom">
+          <div>
+            <div class="tr-sec">Estilo</div>
+            <div class="tr-styles" id="trStyles"></div>
+          </div>
+          <div class="tr-custom-row">
+            <div>
+              <div class="tr-sec">Cores</div>
+              <label class="switch">Usar as cores do tema<input type="checkbox" id="trThemeColors"></label>
+              <div class="tr-colors" id="trColors">
+                <label><input type="color" id="trMain">Principal</label>
+                <label><input type="color" id="trAccent">Destaque</label>
+                <label><input type="color" id="trDark">Fundo</label>
+                <label><input type="color" id="trText">Ícone e texto</label>
+              </div>
+            </div>
+            <div>
+              <div class="tr-sec">Ícone no meio</div>
+              <div class="tr-icons" id="trIcons"></div>
+              <div class="row" style="margin-top:10px"><label class="btn ghost" style="cursor:pointer"><span id="trImageBtn">Enviar imagem…</span><input type="file" accept="image/png,image/webp,image/jpeg,image/gif" id="trImageFile" hidden></label><span class="muted small">PNG com fundo transparente fica melhor.</span></div>
+              <label class="tr-range">Tamanho <input type="range" id="trIconSize" min="0.5" max="1.8" step="0.05"><output id="trIconSizeOut"></output></label>
+            </div>
+            <div>
+              <div class="tr-sec">Texto no meio</div>
+              <label class="switch">Mostrar texto<input type="checkbox" id="trShowText"></label>
+              <input type="text" id="trLabel" maxlength="40" style="margin-top:10px" aria-label="Texto da transição">
+              <div class="muted small" style="margin-top:6px">Vazio = nome do canal.</div>
+            </div>
+            <div>
+              <div class="tr-sec">Tempo e som</div>
+              <label class="tr-range">Duração <input type="range" id="trDuration" min="0.6" max="3" step="0.05"><output id="trDurationOut"></output></label>
+              <div class="muted small" id="trDurationHint" style="margin:4px 0 12px"></div>
+              <label class="switch">Som de “whoosh”<input type="checkbox" id="trSound"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between"><div><h2>Combinações salvas</h2><p class="lead" style="margin:0">Guarda animação, estilo, cores, ícone, texto e duração para trocar com um clique.</p></div>
+          <div class="row"><input type="text" id="trComboName" maxlength="40" placeholder="Nome (ex.: Neon rosa)" style="width:210px"><button id="trComboSave">Salvar a atual</button></div></div>
+        <div class="tr-combos" id="trCombos"></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="align-items:flex-end"><div><h2>Animações</h2><p class="lead" style="margin:0"><span id="trCount"></span> · passe o mouse para ver, clique para escolher</p></div><button class="ghost" id="trRandom">Surpreenda-me</button></div>
+        <div class="chips" id="trFilters" style="margin:16px 0"></div>
+        <div class="tr-grid" id="trGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-thumbs" data-title="Thumbnails" data-sub="Criadas sozinhas no fim de cada live (fotos do jogo ou arte oficial) — edite, baixe ou crie na hora">
+      <div class="card">
+        <div class="row between"><div><h2>Galeria</h2><p class="lead" style="margin:0" id="tgLead">Carregando…</p></div>
+          <div class="row"><select id="tgMode" aria-label="Fonte da imagem" style="width:auto"><option value="melhor">Melhor imagem disponível</option><option value="captura">Foto do jogo agora</option><option value="internet">Arte do jogo na internet</option></select>
+            <button class="primary" id="tgAuto">Criar automática agora</button><button class="ghost" id="tgNew">Nova em branco</button></div></div>
+        <div class="tg-bar">
+          <label class="tg-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="tgSearch" placeholder="Procurar jogo, título, episódio ou data…" autocomplete="off"><kbd>/</kbd></label>
+          <div class="seg" id="tgView"><button data-v="pastas">Pastas por jogo</button><button data-v="todas">Todas</button></div>
+          <select id="tgSort" aria-label="Ordenar" style="width:auto"><option value="recentes">Mais recentes</option><option value="episodio">Por episódio</option><option value="nome">Por nome</option></select>
+        </div>
+        <div class="tg-crumb" id="tgCrumb" hidden></div>
+        <div class="tg-grid" id="tgGrid"></div>
+      </div>
+      <div class="cols c-main-side thumbs-layout" id="tgEditor">
+        <div class="cols">
+          <div class="card">
+            <div class="row between" style="margin-bottom:12px"><div class="tr-fam" id="tEditing">Nova thumbnail</div><span class="muted small" id="tSaved"></span></div>
+            <canvas id="thumbCanvas" width="1280" height="720" class="thumb-canvas"></canvas>
+            <div class="tg-adj" id="tgAdj"><span id="tgAdjText">Arraste a imagem para enquadrar · roda do mouse: zoom · duplo clique: automático</span><button class="ghost small" id="tgAdjReset" hidden>Voltar ao automático</button></div>
+            <div class="row between" style="margin-top:10px">
+              <span class="muted small">1280×720 (padrão do YouTube). JPG fica abaixo de 2 MB, como o YouTube exige.</span>
+              <div class="row"><button id="thumbPng">Baixar PNG</button><button class="primary" id="thumbJpg">Baixar JPG</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row between"><div><h2>Imagem de fundo</h2><p class="lead" style="margin:0">Clique numa imagem para usar como fundo.</p>
+              <div class="seg" id="tCandTab" style="margin-top:10px"><button data-t="esta">Desta thumbnail</button><button data-t="jogo">Biblioteca do jogo</button></div></div>
+              <div class="row"><button id="tCapture">Foto do jogo agora</button><button id="tNet">Buscar na internet</button><label class="btn ghost" style="cursor:pointer">Enviar imagem…<input type="file" accept="image/png,image/jpeg,image/webp" id="tBg" hidden></label></div></div>
+            <div class="tg-cands" id="tCands"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Conteúdo</h2>
+          <div class="fields" style="margin-top:10px">
+            <label>Jogo <input type="text" id="tGame" placeholder="Nome do jogo"></label>
+            <div class="fields f2"><label>Episódio <input type="number" min="0" max="9999" id="tEp"></label><label>Rótulo do episódio <input type="text" id="tEpLabel" value="EP."></label></div>
+            <label>Título (a última palavra fica em destaque) <input type="text" id="tTitle" placeholder="Ex.: O chefe mais difícil até agora"></label>
+            <label>Linha extra (opcional) <input type="text" id="tSub" placeholder="Ex.: 100% das conquistas • parte 2"></label>
+            <div><div class="muted small" style="margin-bottom:6px">Sua foto/arte com fundo transparente (opcional)</div>
+              <div class="row"><label class="btn ghost" style="cursor:pointer">Enviar foto…<input type="file" accept="image/png,image/webp" id="tFace" hidden></label><button class="ghost" id="tFaceOff">Sem foto</button><button class="ghost" id="tFaceDefault">Usar nas automáticas</button></div></div>
+            <div class="row"><button class="ghost" id="tUseNow">Usar o jogo da live</button><a class="btn ghost" href="#tgLayoutCard" id="tGoLayout">Estilo e layout ↓</a></div>
+          </div>
+        </div>
+        <div class="card" id="tVerCard">
+          <h2>Versões para teste A/B</h2>
+          <p class="lead" id="tVerLead">Até 3 versões da mesma thumbnail para o “Testar e comparar” do YouTube. Elas ficam juntas numa subpasta do jogo.</p>
+          <div class="tv-chips" id="tVerChips"></div>
+          <div class="tv-opts" id="tVerOpts">
+            <div class="muted small">Cada versão nova muda:</div>
+            <div class="row" style="gap:14px;flex-wrap:wrap"><label class="tv-check"><input type="checkbox" id="tVerStyle" checked> o estilo</label><label class="tv-check"><input type="checkbox" id="tVerBg" checked> o fundo</label><label class="tv-check"><input type="checkbox" id="tVerAcc"> a cor de destaque</label></div>
+            <div class="row"><select id="tVerCount" style="width:auto"><option value="2">Criar 2 versões (fica A, B e C)</option><option value="1">Criar 1 versão (fica A e B)</option></select><button class="primary" id="tVerMake">Criar versões</button></div>
+          </div>
+          <div class="row" id="tVerActions" hidden><button class="ghost" id="tVerPick">★ Escolher esta como final</button><button class="ghost" id="tVerSplit">Tirar das versões</button></div>
+        </div>
+      </div>
+      <div class="card" id="tgLayoutCard">
+        <div class="row between"><div><h2>Estilo e layout</h2><p class="lead" style="margin:0">Vale para a thumbnail aberta. Salve como layout para reutilizar ou para usar nas automáticas.</p></div>
+          <div class="row"><input type="text" id="tlName" maxlength="40" placeholder="Nome do layout" style="width:190px"><button id="tlSave">Salvar layout</button><button id="tlGame" title="Vale para as automáticas e para “Nova neste jogo” deste jogo">Padrão deste jogo</button><button class="primary" id="tlDefault">Usar nas automáticas</button></div></div>
+        <div class="tl-mine" id="tlMine"></div>
+        <div class="tr-sec" style="margin-top:18px">Estilo</div>
+        <div class="tl-styles" id="tlStyles"></div>
+        <div class="tl-opts">
+          <div>
+            <div class="tr-sec">Posição do texto</div><div class="tl-pos" id="tlPos"></div>
+            <div class="tr-sec" style="margin-top:16px">Logo</div><div class="tl-pos tl-logo" id="tlLogo"></div>
+            <label class="tl-field">Mostrar <select id="tlLogoMode"><option value="completo">Símbolo e nome</option><option value="simbolo">Só o símbolo</option></select></label>
+          </div>
+          <div>
+            <div class="tr-sec">Elementos</div>
+            <label class="switch">Selo do episódio<input type="checkbox" data-lay="badge"></label>
+            <label class="switch">Nome do jogo<input type="checkbox" data-lay="showGame"></label>
+            <label class="switch">Faixa de cor na borda<input type="checkbox" data-lay="stripe"></label>
+            <label class="switch">Letras maiúsculas<input type="checkbox" data-lay="upper"></label>
+            <label class="tl-field">Textura <select data-lay="texture"><option value="tema">A do tema</option><option value="scales">Escamas</option><option value="hex">Hexágonos</option><option value="dots">Pontos</option><option value="lines">Linhas</option><option value="none">Sem textura</option></select></label>
+            <label class="tl-field">Sua foto <select data-lay="facePos"><option value="auto">Lado oposto ao texto</option><option value="left">Esquerda</option><option value="right">Direita</option></select></label>
+          </div>
+          <div>
+            <div class="tr-sec">Texto e cor</div>
+            <label class="tl-field">Fonte <select data-lay="font" id="tlFont"></select></label>
+            <div class="muted small" style="margin:10px 0 8px">Cor de destaque</div>
+            <div class="row" style="gap:10px"><div class="swatches" id="tAccent"></div><input type="color" id="tlAccentCustom" title="Outra cor" aria-label="Outra cor de destaque" class="tl-color"></div>
+            <div class="row" style="margin-top:12px"><span class="muted small">Cor do texto</span><input type="color" id="tlTextColor" class="tl-color" aria-label="Cor do texto"><button class="ghost" id="tlTextAuto">Automática</button></div>
+            <label class="tr-range">Título <input type="range" data-lay="scale" min="0.6" max="1.5" step="0.05"><output data-out="scale"></output></label>
+          </div>
+          <div>
+            <div class="tr-sec">Fundo</div>
+            <label class="tl-field">Enquadramento <select data-lay="fit"><option value="auto">Automático (ajusta ao estilo)</option><option value="cover">Preencher tudo (pode cortar)</option><option value="contain">Imagem inteira (fundo desfocado)</option></select></label>
+            <label class="tr-range">Escurecer <input type="range" data-lay="dim" min="0" max="1" step="0.05"><output data-out="dim"></output></label>
+            <label class="tr-range">Desfoque <input type="range" data-lay="blur" min="0" max="20" step="1"><output data-out="blur"></output></label>
+            <label class="tr-range">Saturação <input type="range" data-lay="sat" min="0" max="2" step="0.05"><output data-out="sat"></output></label>
+            <label class="tr-range">Vinheta <input type="range" data-lay="vignette" min="0" max="1" step="0.05"><output data-out="vignette"></output></label>
+            <button class="ghost" id="tlResetStyle" style="margin-top:12px">Restaurar o padrão do estilo</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Automático</h2>
+        <p class="lead">Durante a live, o painel tira fotos da <b>fonte do jogo</b> no OBS — captura do jogo no PC ou placa de captura do console, nunca a webcam nem os overlays — guarda as melhores e descarta telas pretas, de carregamento e repetidas. Quando a live acaba, cria a thumbnail com o jogo, o próximo episódio e o título da live.</p>
+        <div class="fields f2">
+          <div><label class="switch">Tirar fotos do jogo durante a live<input type="checkbox" data-path="thumbs.auto"></label></div>
+          <div><label class="switch">Criar a thumbnail quando a live acabar<input type="checkbox" data-path="thumbs.onLiveEnd"></label></div>
+          <label>Uma foto a cada <select data-path="thumbs.everyMin" data-num><option value="1">1 minuto</option><option value="2">2 minutos</option><option value="3">3 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option></select></label>
+          <label>Imagem da thumbnail automática <select data-path="thumbs.mode"><option value="melhor">Melhor foto da live (sem fotos: arte do jogo)</option><option value="captura">Só fotos do jogo</option><option value="internet">Só arte oficial do jogo</option></select></label>
+          <label>Fonte do jogo no OBS <select id="tgSource"></select></label>
+          <div class="muted small" id="tgNetHint" style="align-self:end"></div>
+        </div>
+        <div class="tg-src" id="tgSrcInfo"></div>
+      </div>
+      <div class="card" id="tgCleanCard">
+        <h2>Espaço e limpeza</h2>
+        <p class="lead">Thumbnails antigas ficam só com o fundo escolhido: as fotos e artes que sobraram como opção são apagadas, e imagens que não pertencem a nenhuma thumbnail também. As thumbnails em si nunca são apagadas.</p>
+        <div class="fields" style="grid-template-columns:minmax(220px,320px) 1fr;align-items:end">
+          <label>Limpar sozinho thumbnails com mais de <select data-path="thumbs.cleanupMonths" data-num id="tgCleanMonths"><option value="0">Nunca (desligado)</option><option value="3">3 meses</option><option value="6">6 meses</option><option value="12">1 ano</option></select></label>
+          <div class="row"><button class="ghost" id="tgCleanCheck">Ver quanto libera</button><button id="tgCleanRun" hidden>Limpar agora</button><span class="muted small" id="tgCleanInfo"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Configurar OBS ======================= -->
+    <section class="page" id="p-obssetup" data-title="Configurar OBS" data-sub="Monta o OBS inteiro para o Lyzard: perfil, qualidade, cenas, webcam, jogo e áudio — você escolhe o que entra">
+      <div class="card os-hero">
+        <div class="row between" style="align-items:flex-start;gap:18px;flex-wrap:wrap">
+          <div style="flex:1 1 420px"><h2>Configuração automática</h2>
+            <p class="lead" style="margin:0">Escolha abaixo e clique em <b>Configurar agora</b>. Antes de mexer, o painel faz backup das cenas e perfis do OBS, e nada que você já tem é apagado. O <b>Configurar-OBS.bat</b> usa estas mesmas escolhas.</p></div>
+          <div class="row"><a class="btn ghost" href="#osPlanCard" id="osGoPlan">Ver o que vai acontecer ↓</a><button class="primary" id="osRunTop">Configurar agora</button></div>
+        </div>
+        <div class="os-status" id="osStatus"></div>
+        <div class="os-secs" id="osSecs">
+          <label class="os-sec"><input type="checkbox" data-os="sections.profile"><span><b>Perfil e qualidade</b><small>Resolução, fps, encoder, bitrate, gravação e replay</small></span></label>
+          <label class="os-sec"><input type="checkbox" data-os="sections.scenes"><span><b>Cenas</b><small>Quais cenas, webcam, jogo no PC ou placa de captura, chat</small></span></label>
+          <label class="os-sec"><input type="checkbox" data-os="sections.audio"><span><b>Áudio</b><small>Filtros do microfone e alertas no fone</small></span></label>
+          <label class="os-sec"><input type="checkbox" data-os="sections.extras"><span><b>Extras</b><small>Transição, atalhos de cena e cena inicial</small></span></label>
+        </div>
+      </div>
+
+      <div class="cols os-cols">
+        <div class="card os-card" data-sec="profile">
+          <h2>Perfil e qualidade</h2>
+          <div class="fields f2" style="margin-top:10px">
+            <label>Nome do perfil no OBS <input type="text" data-os="profileName" maxlength="60"></label>
+            <label>Tela do OBS (canvas) <select data-os="base" id="osBase"></select></label>
+            <label>Resolução da transmissão <select data-os="output"><option value="1280x720">1280×720 (720p)</option><option value="1920x1080">1920×1080 (1080p)</option><option value="2560x1440">2560×1440 (1440p)</option><option value="3840x2160">3840×2160 (4K)</option></select></label>
+            <label>Quadros por segundo <select data-os="fps" data-n><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+            <label>Encoder <select data-os="encoder" id="osEnc"></select></label>
+            <label>Bitrate da transmissão <select id="osBitrateSel"><option value="3500">3.500 kbps (720p)</option><option value="4500">4.500 kbps (720p60 / 1080p30)</option><option value="6000">6.000 kbps (1080p60, o máximo recomendado pela Twitch)</option><option value="8000">8.000 kbps (YouTube/Kick)</option><option value="custom">Outro valor…</option></select></label>
+            <label id="osBitrateWrap" hidden>Bitrate (kbps) <input type="number" min="1000" max="50000" step="100" data-os="bitrate" data-n></label>
+          </div>
+          <div class="os-sub">
+            <label class="switch">Configurar a gravação<input type="checkbox" data-os="record"></label>
+            <div class="fields f2" data-dep="record">
+              <label>Formato <select data-os="recFormat"><option value="mkv">MKV (vira MP4 sozinho no fim; não corrompe se o PC travar)</option><option value="hybrid_mp4">MP4 híbrido (OBS 30.2 ou mais novo)</option><option value="mp4">MP4 comum</option></select></label>
+              <label>Qualidade <select data-os="recQuality"><option value="edicao">Para edição (arquivos grandes)</option><option value="alta">Alta</option><option value="leve">Leve (arquivos menores)</option></select></label>
+              <label style="grid-column:1/-1">Pasta das gravações <input type="text" data-os="recFolder" placeholder="Vídeos\Lyzard (padrão)"></label>
+            </div>
+          </div>
+          <div class="os-sub">
+            <label class="switch">Replay buffer (para salvar clipes com Ctrl+Alt+C)<input type="checkbox" data-os="replay"></label>
+            <div class="fields f2" data-dep="replay"><label>Guarda os últimos <select data-os="replaySec" data-n><option value="30">30 segundos</option><option value="60">60 segundos</option><option value="120">2 minutos</option><option value="300">5 minutos</option></select></label></div>
+          </div>
+        </div>
+
+        <div class="card os-card">
+          <div data-sec="audio"><h2>Áudio</h2>
+          <label class="switch" style="margin-top:6px">Filtros do microfone (ruído, gate, compressor, limitador)<input type="checkbox" data-os="micFilters"></label>
+          <div data-dep="micFilters"><div class="muted small" id="osMicName" style="margin:2px 0 8px"></div>
+            <div class="seg" id="osMicPreset"><button data-v="normal">Normal</button><button data-v="baixa">Voz baixa / mic longe</button><button data-v="barulho">Ambiente barulhento</button></div></div>
+          <label class="switch" style="margin-top:12px">Ouvir os alertas no fone<input type="checkbox" data-os="alertsMonitor"></label></div>
+          <div data-sec="extras"><h2 style="margin-top:22px">Extras</h2>
+            <label class="switch">Transição Lyzard (escamas) como padrão<input type="checkbox" data-os="transition"></label>
+            <label class="switch">Atalhos Ctrl+Alt+1…0 para trocar de cena<input type="checkbox" data-os="hotkeys"></label>
+            <label>Cena ao terminar <select data-os="startScene" id="osStart"></select></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card os-card" data-sec="scenes">
+        <div class="row between"><div><h2>Cenas</h2><p class="lead" style="margin:0">Marque as cenas que quer. Desmarcar não apaga uma cena que já existe no OBS.</p></div>
+          <div class="row"><button class="ghost small" id="osAllScenes">Marcar todas</button><button class="ghost small" id="osMinScenes">Só o básico</button></div></div>
+        <div class="os-scenes" id="osScenes"></div>
+        <div class="os-grid2">
+          <div class="os-sub">
+            <div class="tr-sec">Webcam</div>
+            <label class="switch">Tenho webcam<input type="checkbox" data-os="webcam"></label>
+            <label data-dep="webcam">Qual <select data-os="webcamDevice" id="osCam"></select></label>
+          </div>
+          <div class="os-sub">
+            <div class="tr-sec">De onde vem o jogo</div>
+            <label class="switch">Jogo no próprio PC (Captura de jogo)<input type="checkbox" data-os="gamePc"></label>
+            <label class="switch">Console ou outro PC (placa de captura)<input type="checkbox" data-os="gameCard"></label>
+            <label data-dep="gameCard">Qual placa <select data-os="cardDevice" id="osCard"></select></label>
+            <p class="muted small" data-dep="gameCard" style="margin:6px 0 0">Com os dois marcados, a placa fica por baixo e a captura de jogo por cima: ela some sozinha quando não há jogo aberto no PC.</p>
+          </div>
+          <div class="os-sub">
+            <div class="tr-sec">Chat na tela de gameplay</div>
+            <div class="seg" id="osChat"><button data-v="oculto">Oculto (ligo quando quiser)</button><button data-v="visivel">Visível</button><button data-v="nao">Sem chat</button></div>
+            <div class="row" style="margin-top:14px"><button class="ghost small" id="osProbe">Detectar webcam e placa de novo</button><span class="muted small" id="osProbeInfo"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="osPlanCard">
+        <div class="row between"><div><h2>O que vai acontecer</h2><p class="lead" style="margin:0" id="osPlanLead">Confira antes de rodar.</p></div><button class="primary" id="osRun">Configurar agora</button></div>
+        <div class="os-plan" id="osPlan"></div>
+        <div class="os-log" id="osLog" hidden></div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><div><h2>Backups do OBS</h2><p class="lead" style="margin:0">Feitos antes de cada configuração. Para voltar a um deles, <b>feche o OBS</b> e clique em Restaurar (o estado atual também é guardado antes).</p></div>
+          <div class="row"><button class="ghost small" id="osBackupNow">Fazer backup agora</button><button class="ghost small" id="osOpenBackups">Abrir pasta</button></div></div>
+        <div class="os-backups" id="osBackups"></div>
+      </div>
+    </section>
+
+    <!-- ======================= OBS ======================= -->
+    <section class="page" id="p-obs" data-title="OBS Studio" data-sub="Cenas, desempenho e fontes">
+      <div class="card"><div class="row between"><div><h2>Cenas</h2><p class="lead" id="obsLead" style="margin:0"></p></div><button id="refreshSources">Recarregar todas as Browser Sources</button></div><div class="scene-btns" id="obsScenes" style="margin-top:16px"></div></div>
+      <div class="card" id="transCard">
+        <div class="row between" style="align-items:flex-start"><div><h2>Transição entre cenas</h2><p class="lead" id="transLead" style="margin:0">Carregando…</p></div>
+          <video id="transPreview" src="/Branding/Transitions/lyzard-stinger.webm" preload="auto" muted playsinline style="width:176px;aspect-ratio:16/9;background:repeating-conic-gradient(#1a2b23 0 25%,#0d1712 0 50%) 0 0/16px 16px;border-radius:8px"></video></div>
+        <div class="fields" style="grid-template-columns:2fr 1fr auto;align-items:end;margin-top:14px">
+          <label>Transição usada pelo OBS <select id="transSelect"></select></label>
+          <label>Duração (ms) <input type="number" min="50" max="20000" step="50" id="transDur"></label>
+          <button class="primary" id="transApply">Aplicar</button>
+        </div>
+        <div class="row" style="margin-top:12px"><button id="transInstall">Instalar transição Lyzard • Escamas</button><button class="ghost" id="transPlay">Ver prévia</button><a class="btn ghost" href="#transicoes">Escolher outra transição</a>
+          <span class="muted small" id="transHint">Para instalar, o OBS troca de coleção por ~3 segundos e volta. Faça fora da live.</span></div>
+      </div>
+      <div class="card"><div class="row between"><div><h2>Clipes (replay buffer)</h2><p class="lead" id="replayLead" style="margin:0"></p></div><div class="row"><button id="replayToggle">Ligar</button><button class="primary" id="clipBtn2">Salvar clipe agora</button></div></div>
+        <div class="fields f2" style="margin-top:14px">
+          <div><label class="switch">Ligar o replay buffer sozinho quando a live começar<input type="checkbox" data-path="clips.autoStartReplay"></label></div>
+          <div class="muted small">O OBS guarda sempre os últimos <b>60 segundos</b>. Salve pelo botão acima, pelo topo do painel ou com <b>Ctrl+Alt+C</b> no OBS. Os arquivos vão para <code>Vídeos\Lyzard</code> com o nome <code>Clipe …mkv</code>.</div>
+        </div>
+      </div>
+      <div class="card"><h2>Desempenho</h2><p class="lead">Atualiza a cada 4 segundos. Frames perdidos no encoder indicam GPU sobrecarregada; na transmissão, rede.</p><div class="cols c4" id="stats"></div></div>
+      <div class="card"><h2>Configurar o OBS automaticamente</h2>
+        <ol class="guide">
+          <li>No OBS: <b>Ferramentas → Configurações do Servidor WebSocket</b> → ative o servidor (porta 4455) e confira a senha no arquivo <code>Server/.env</code>.</li>
+          <li>Com o OBS aberto, dê dois cliques em <code>Configurar-OBS.bat</code> (pasta <code>Lyzard-Streaming</code>). Pode deixar este painel aberto.</li>
+          <li>O script faz backup das suas coleções e perfis, e cria a coleção de cenas <b>Lyzard</b> e o perfil <b>Lyzard • RTX 4060</b> sem apagar nada do que existe.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= FONTES ======================= -->
+    <section class="page" id="p-fontes" data-title="Browser Sources" data-sub="Endereços para usar no OBS (o script de configuração já adiciona todos)">
+      <div class="card"><table id="urls"><thead><tr><th>Fonte</th><th>Endereço</th><th>Tamanho</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ======================= LOGS ======================= -->
+    <section class="page" id="p-logs" data-title="Registros e backup" data-sub="Eventos recebidos, mensagens do servidor e backup das configurações">
+      <div class="card">
+        <div class="row between" style="align-items:flex-start">
+          <div><h2>Backup das configurações</h2><p class="lead" style="margin:0">Textos, alertas, apoios épicos, chat, mensagens rotativas, cenas e webcam em um arquivo. Não inclui as chaves do <code>.env</code> nem os logins das plataformas.</p></div>
+          <div class="row"><button id="exportBtn">Exportar</button><label class="btn" style="display:inline-flex;cursor:pointer">Importar…<input type="file" accept="application/json,.json" id="importFile" hidden></label></div>
+        </div>
+        <div class="import-preview" id="importPreview" hidden></div>
+      </div>
+      <div class="cols c2"><div class="card"><h2>Eventos</h2><div class="feed" id="feed" style="max-height:560px"></div></div><div class="card"><h2>Servidor</h2><div class="log" id="serverLog"></div></div></div>
+    </section>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/Overlays/Common/js/lyzard.js"></script>
+<script src="/public/dashboard.js"></script>
+<script src="/public/thumb-styles.js"></script>
+<script src="/public/thumbs.js"></script>
+<script src="/public/appearance.js"></script>
+<script src="/public/transitions.js"></script>
+<script src="/public/obssetup.js"></script>
+<script src="/public/wizard.js"></script>
+</body>
+</html>
