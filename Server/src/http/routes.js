@@ -255,7 +255,7 @@ function router() {
   r.post('/api/obs/setup/backup', tWrap(() => ({ path: require('path').basename(obssetup.backup('manual')) })));
   r.post('/api/obs/setup/restore', express.json({ limit: '4kb' }), tWrap((req) => obssetup.restore(String(req.body?.name || ''))));
   r.post('/api/obs/setup/open-backups', tWrap(() => {
-    const dir = process.env.LYZARD_BACKUP_DIR || require('path').join(config.rootDir, 'OBS', 'Backups'); require('fs').mkdirSync(dir, { recursive: true });
+    const dir = obssetup.backupRoot(); require('fs').mkdirSync(dir, { recursive: true });
     if (process.platform === 'win32') require('child_process').spawn('explorer.exe', [dir], { detached: true, stdio: 'ignore' }).unref();
     return { dir };
   }));
