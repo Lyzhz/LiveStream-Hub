@@ -729,6 +729,9 @@ input[type=color] { background: rgba(7,8,18,.38); border-color: var(--hair); bor
   .f2, .f3, .c2, .c3, .c4 { grid-template-columns: 1fr; }
   .scene-btns { grid-template-columns: 1fr 1fr; }
   .profile { grid-template-columns: 1fr 1fr; }
+  .banner { flex-wrap: wrap; }
+  .banner .tx { flex-basis: 100%; min-width: 200px; }
+  .banner .row { flex-basis: 100%; margin-left: 48px; }
   .bottomnav { display: flex; position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 15; gap: 4px; padding: 8px; border-radius: 20px; background: rgba(16,17,34,.85); border: 1px solid var(--hair); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 20px 44px rgba(0,0,0,.45); }
   .bottomnav a { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 8px 2px; border-radius: 14px; color: var(--t2); text-decoration: none; font-size: 11px; font-weight: 650; }
   .bottomnav a svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
