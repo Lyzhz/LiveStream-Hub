@@ -31,7 +31,7 @@
   function show(page) {
     if (!$('#p-' + page)) page = 'inicio';
     $$('.page').forEach((p) => p.classList.toggle('active', p.id === 'p-' + page));
-    $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.page === page));
+    $$('#nav a, #bottomNav a').forEach((a) => a.classList.toggle('active', a.dataset.page === page));
     const p = $('#p-' + page);
     $('#pageTitle').textContent = p.dataset.title; $('#pageSub').textContent = p.dataset.sub || '';
     // Prévias só carregam na página visível (economiza CPU/GPU)
@@ -318,9 +318,11 @@
     $('#heroGame').textContent = c.visible ? c.game : (c.upcoming || (obsLive ? 'Transmitindo' : 'Nenhuma live no momento'));
     $('#heroSub').textContent = c.visible ? `Detectado na ${PLATFORM_NAMES[c.platform] || c.platform}` : obsLive ? 'As plataformas levam alguns segundos para mostrar a live como no ar.' : (c.upcoming ? 'Categoria configurada na Twitch' : 'Quando você entrar ao vivo, o jogo aparece aqui automaticamente.');
     const strip = $('#liveStrip'); strip.textContent = '';
+    const heroPf = $('#heroPlatforms'); if (heroPf) heroPf.textContent = '';
     ['twitch', 'youtube', 'kick'].forEach((p) => {
       const live = p === 'youtube' ? ST.youtube.state === 'connected' : !!np.platforms[p]?.live;
       const chip = el('span', 'live-chip' + (live ? ' on' : '')); chip.appendChild(el('span', 'dot')); chip.appendChild(document.createTextNode(PLATFORM_NAMES[p])); strip.appendChild(chip);
+      if (heroPf) { const hc = el('span', 'hero-chip' + (live ? ' on' : '')); hc.appendChild(el('span', 'dot')); hc.appendChild(document.createTextNode(PLATFORM_NAMES[p] + ' ')); hc.appendChild(el('small', null, live ? 'ao vivo' : 'offline')); heroPf.appendChild(hc); }
     });
   }
 
@@ -354,10 +356,27 @@
     try { await api('/api/obs/scene', { method: 'POST', body: JSON.stringify({ scene: name }) }); toast(`No ar: ${name}`); poll(); }
     catch (e) { toast(ST?.obs.connected ? `Cena "${name}" não existe no OBS. Rode Configurar-OBS.bat.` : 'OBS não conectado', true); }
   }
+  const SCENE_META = [
+    [/starting|começando/i, 'Abertura da live', 'Abertura'],
+    [/gameplay/i, 'Jogo com webcam no canto', 'Jogo'],
+    [/chatting|webcam|conversa/i, 'Conversa com o chat', 'Talk'],
+    [/be right back|volto|pausa|intervalo|intermission/i, 'Pausa curta', 'Pausa'],
+    [/chat/i, 'Consulta e leitura', 'Chat'],
+    [/ending|encerramento/i, 'Fechamento da live', 'Fim'],
+    [/offline/i, 'Canal fora do ar', 'Offline'],
+  ];
   function sceneButtons(host) {
     host.textContent = '';
     if (!ST.obs.connected) { host.appendChild(el('div', 'muted', 'Conecte o OBS para trocar de cena por aqui.')); return; }
-    obsScenes.forEach((s) => { const b = el('button', s === ST.obs.currentScene ? 'current' : '', s); b.onclick = () => setScene(s); host.appendChild(b); });
+    obsScenes.forEach((s) => {
+      const current = s === ST.obs.currentScene;
+      const meta = SCENE_META.find(([re]) => re.test(s));
+      const b = el('button', current ? 'current' : '');
+      b.appendChild(el('b', null, s));
+      b.appendChild(el('span', 'scene-desc', meta ? meta[1] : 'Cena do OBS'));
+      b.appendChild(el('span', 'scene-tag', current ? 'No ar' : (meta ? meta[2] : 'Cena')));
+      b.onclick = () => setScene(s); host.appendChild(b);
+    });
   }
   async function renderStats() {
     const host = $('#stats'); if (!ST.obs.connected) { host.textContent = ''; host.appendChild(el('div', 'muted', 'Sem conexão com o OBS.')); return; }
@@ -392,8 +411,10 @@
     const items = list.filter((e) => e.kind === 'alert').slice(0, max);
     if (!items.length) { host.appendChild(el('div', 'empty', 'Nenhum evento ainda. Use um teste rápido para ver como fica.')); return; }
     items.forEach((e) => {
-      const it = el('div', 'it'); it.appendChild(el('span', 'when', time(e.at))); it.appendChild(el('span', 'pf ' + e.platform));
-      const tx = el('span'); tx.appendChild(el('b', null, e.vars?.user || '—')); tx.appendChild(document.createTextNode(` ${KIND_LABEL[e.type] || e.type}${e.vars?.amount ? ' • ' + e.vars.amount : ''}${e.vars?.count ? ' • ' + e.vars.count : ''}${e.vars?.viewers ? ' • ' + e.vars.viewers + ' pessoas' : ''}`)); it.appendChild(tx);
+      const it = el('div', 'it');
+      it.appendChild(el('span', 'feed-ava ' + e.platform, (e.vars?.user || '?').trim().charAt(0).toUpperCase() || '?'));
+      const tx = el('span'); tx.appendChild(el('b', null, e.vars?.user || '—')); tx.appendChild(document.createTextNode(` ${KIND_LABEL[e.type] || e.type}${e.vars?.amount ? ' • ' + e.vars.amount : ''}${e.vars?.count ? ' • ' + e.vars.count : ''}${e.vars?.viewers ? ' • ' + e.vars.viewers + ' pessoas' : ''}`));
+      tx.appendChild(el('span', 'when', time(e.at))); it.appendChild(tx);
       it.appendChild(e.test ? el('span', 'pill', 'teste') : el('span'));
       host.appendChild(it);
     });

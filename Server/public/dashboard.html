@@ -12,15 +12,18 @@
 <aside>
   <div class="side-brand"><span id="logo"></span><div><b data-brand-name>LYZARD</b><small>Central da live</small></div></div>
   <nav class="side-nav" id="nav">
+    <div class="nav-group">Live</div>
     <a href="#inicio" data-page="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</a>
     <a href="#conexoes" data-page="conexoes"><svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>Conexões<span class="badge" id="connBadge" hidden></span></a>
     <a href="#alertas" data-page="alertas"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alertas</a>
     <a href="#chat" data-page="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Chat</a>
     <a href="#jogo" data-page="jogo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.5" cy="14" r=".8"/></svg>Jogando agora</a>
+    <div class="nav-group">Visual</div>
     <a href="#aparencia" data-page="aparencia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.6-1.3.2-2.7 1.6-2.7H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Aparência</a>
     <a href="#transicoes" data-page="transicoes"><svg viewBox="0 0 24 24"><path d="M4 6h7v12H4z"/><path d="M13 6h7v12h-7z" opacity=".45"/><path d="M9 12h6m-2-2 2 2-2 2"/></svg>Transições</a>
     <a href="#cenas" data-page="cenas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg>Cenas e textos</a>
     <a href="#thumbs" data-page="thumbs"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="16" cy="9" r="1.6"/></svg>Thumbnails</a>
+    <div class="nav-group">Sistema</div>
     <a href="#obs" data-page="obs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M5 16l4-2.5M19 16l-4-2.5"/></svg>OBS</a>
     <a href="#obssetup" data-page="obssetup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configurar OBS</a>
     <a href="#fontes" data-page="fontes"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Browser Sources</a>
@@ -50,6 +53,7 @@
             <div class="eyebrow" id="heroLabel">Jogando agora</div>
             <div class="big" id="heroGame" style="margin-top:10px">—</div>
             <div class="muted" id="heroSub" style="margin-top:8px"></div>
+            <div class="hero-platforms" id="heroPlatforms"></div>
           </div>
           <div class="card">
             <h2>Trocar de cena</h2>
@@ -663,6 +667,13 @@
     </section>
   </div>
 </div>
+<nav class="bottomnav" id="bottomNav" aria-label="Navegação principal">
+  <a href="#inicio" data-page="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Início</a>
+  <a href="#alertas" data-page="alertas"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alertas</a>
+  <a href="#chat" data-page="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Chat</a>
+  <a href="#cenas" data-page="cenas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg>Cenas</a>
+  <a href="#obs" data-page="obs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>OBS</a>
+</nav>
 <div id="toast"></div>
 <script src="/Overlays/Common/js/lyzard.js"></script>
 <script src="/public/dashboard.js"></script>
