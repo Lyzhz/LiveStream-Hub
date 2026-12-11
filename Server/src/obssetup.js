@@ -85,7 +85,19 @@ function clean(o = {}, base = DEFAULTS) {
 
 /* ------------------------------------------------------------------ OBS e Windows */
 function obsDir() { return transition.obsDir(); }
-const backupRoot = () => process.env.LYZARD_BACKUP_DIR || path.join(ROOT(), 'OBS', 'Backups');
+/**
+ * Onde os backups do OBS moram: FORA da pasta do projeto, para nunca irem parar
+ * num repositório (o perfil do OBS guarda chave de transmissão). LYZARD_BACKUP_DIR
+ * continua valendo para quem quiser escolher outro lugar.
+ */
+function backupRoot() {
+  if (process.env.LYZARD_BACKUP_DIR) return process.env.LYZARD_BACKUP_DIR;
+  if (process.platform === 'win32') return path.join(process.env.LOCALAPPDATA || path.join(require('os').homedir(), 'AppData', 'Local'), 'Lyzard Streaming', 'Backups');
+  if (process.platform === 'darwin') return path.join(require('os').homedir(), 'Library', 'Application Support', 'Lyzard Streaming', 'Backups');
+  return path.join(process.env.XDG_DATA_HOME || path.join(require('os').homedir(), '.local', 'share'), 'lyzard-streaming', 'backups');
+}
+/** Arquivos do perfil que guardam chave de transmissão: nunca entram no backup. */
+const SECRET_FILE = /^(service\.json|obs-multi-rtmp\.json)(\.|$)/i;
 
 /** Localiza a pasta de um perfil pelo Name= do basic.ini (o OBS troca espaços/acentos no nome da pasta). */
 function profileDirOf(name) {
@@ -113,15 +125,19 @@ function setIniKey(file, section, key, value) {
   fs.writeFileSync(file, (bom ? '\uFEFF' : '') + lines.join(nl), 'utf8');
 }
 
-/** Backup de scenes/, profiles/ e global.ini → OBS/Backups/<data> */
+/** Backup de scenes/, profiles/ e global.ini → pasta de dados do usuário/<data>, sem arquivos de chave. */
 function backup(tag = '') {
   const src = obsDir();
   const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19) + (tag ? '-' + tag : '');
   const dest = path.join(backupRoot(), stamp);
   fs.mkdirSync(dest, { recursive: true });
-  for (const sub of ['scenes', 'profiles']) if (fs.existsSync(path.join(src, sub))) fs.cpSync(path.join(src, sub), path.join(dest, sub), { recursive: true });
+  for (const sub of ['scenes', 'profiles']) if (fs.existsSync(path.join(src, sub))) fs.cpSync(path.join(src, sub), path.join(dest, sub), { recursive: true, filter: (f) => !SECRET_FILE.test(path.basename(f)) });
   const globalIni = path.join(path.dirname(src), 'global.ini');
   if (fs.existsSync(globalIni)) fs.copyFileSync(globalIni, path.join(dest, 'global.ini'));
+  fs.writeFileSync(path.join(dest, 'CHAVES-NAO-INCLUIDAS.txt'),
+    'Este backup nao contem chaves de transmissao de proposito.\r\n' +
+    'service.json e obs-multi-rtmp.json ficam de fora para a chave nunca vazar junto com o backup.\r\n' +
+    'Ao restaurar, as chaves que ja estao no OBS sao mantidas; se trocar de PC, cole as chaves de novo no OBS.\r\n');
   return dest;
 }
 function dirSize(d) { let n = 0; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); n += e.isDirectory() ? dirSize(p) : fs.statSync(p).size; } } catch { /* ignora */ } return n; }
@@ -266,7 +282,7 @@ const recDirOf = (o) => o.recFolder || path.join(process.env.USERPROFILE || proc
 /** O que vai acontecer, em frases (para o painel e o .bat) */
 function plan(o, info = {}) {
   const r = resolve(o, info); const out = [];
-  out.push({ sec: 'Segurança', items: [`Backup das cenas e perfis do OBS em Lyzard-Streaming\\OBS\\Backups (dá para restaurar no painel).`, 'Nada que você já tem é apagado: perfis, coleções e cenas antigas continuam no OBS.'] });
+  out.push({ sec: 'Segurança', items: [`Backup das cenas e perfis do OBS na pasta de dados do usuário, fora do projeto e sem chaves de transmissão (dá para restaurar no painel).`, 'Nada que você já tem é apagado: perfis, coleções e cenas antigas continuam no OBS.'] });
   if (o.sections.profile) {
     const it = [`Perfil “${o.profileName}”: tela ${r.W}×${r.H} → transmissão ${r.OW}×${r.OH} a ${r.fps} fps (redimensionamento Lanczos).`,
       `Transmissão: ${FAMILY_NAME[r.family]} H.264, ${o.bitrate} kbps CBR, keyframe a cada 2 s.`];
@@ -623,4 +639,4 @@ function start(call, opts) {
 }
 function status(since = 0) { return job ? { id: job.id, running: job.running, startedAt: job.startedAt, endedAt: job.endedAt || null, result: job.result, error: job.error, total: job.lines.length, lines: job.lines.slice(since) } : { running: false, lines: [], total: 0 }; }
 
-module.exports = { relinkPaths, S, I, SCENE_LIST, DEFAULTS, ENUMS, RANGES, clean, detect, resolve, plan, run, start, status, backup, listBackups, restore, obsRunning, gpuInfo, encoderSettings, setIniKey, profileDirOf, videoDevices, FAMILY_NAME, _resetGpu: () => { gpuCache = null; } };
+module.exports = { backupRoot, relinkPaths, S, I, SCENE_LIST, DEFAULTS, ENUMS, RANGES, clean, detect, resolve, plan, run, start, status, backup, listBackups, restore, obsRunning, gpuInfo, encoderSettings, setIniKey, profileDirOf, videoDevices, FAMILY_NAME, _resetGpu: () => { gpuCache = null; } };

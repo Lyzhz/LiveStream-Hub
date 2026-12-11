@@ -1,20 +1,34 @@
 # Dependencies
 node_modules/
 
-# Environment / secrets
+# Environment / secrets — nunca versionar
 .env
+.env.*
+!.env.example
 Server/.env
 Server/data/livepix.json
 Server/data/tokens.enc
+*.enc
+service.json
+service.json.*
+obs-multi-rtmp.json
+obs-multi-rtmp.json.*
+
+# Backups do OBS e dados do usuário (contêm perfil/chave e mídia pessoal)
+OBS/Backups/
+Server/data/settings.json
+Server/data/media/
+Server/data/now-playing-cache.json
+Server/data/thumbs/
+
+# Binários gerados (publicar em Releases, não no Git)
+*.exe
+runtime/
 
 # Logs
 logs/
 Server/logs/
 *.log
-
-# Runtime / cache data
-Server/data/now-playing-cache.json
-Server/data/thumbs/
 
 # OS / editor
 .DS_Store
